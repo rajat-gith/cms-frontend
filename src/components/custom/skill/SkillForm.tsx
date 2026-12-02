@@ -117,7 +117,6 @@ export function SkillForm({ isOpen, onClose, skill, mode }: SkillFormProps) {
 
 			onClose();
 		} catch (error) {
-			console.error("Error saving skill:", error);
 			toast.error(
 				mode === "create"
 					? "Failed to create skill"

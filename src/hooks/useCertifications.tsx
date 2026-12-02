@@ -41,7 +41,6 @@ export const useCertifications = () => {
 		try {
 			await fetchModule("certification"); // Singular to match your backend route
 		} catch (error) {
-			console.error("Failed to load certifications:", error);
 			toast.error("Failed to load certifications");
 		}
 	}, [fetchModule]);
@@ -90,7 +89,6 @@ export const useCertifications = () => {
 				setSelectedCertification(undefined);
 				await loadCertifications();
 			} catch (error) {
-				console.error("Failed to save certification:", error);
 				toast.error(
 					selectedCertification
 						? "Failed to update certification"
@@ -117,7 +115,6 @@ export const useCertifications = () => {
 			setCertificationToDelete(null);
 			await loadCertifications();
 		} catch (error) {
-			console.error("Failed to delete certification:", error);
 			toast.error("Failed to delete certification");
 		}
 	}, [certificationToDelete, deleteModuleItem, loadCertifications]);

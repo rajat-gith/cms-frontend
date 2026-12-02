@@ -12,9 +12,9 @@ export default function Home() {
     };
 
     return (
-        <div className="min-h-screen bg-white text-black flex flex-col items-center px-6 py-20 space-y-24">
+        <div className="min-h-full bg-white text-black flex flex-col items-center px-4 sm:px-6 py-12 sm:py-20 space-y-16 sm:space-y-24">
             <section className="text-center space-y-6 max-w-3xl">
-                <h1 className="text-5xl md:text-6xl font-bold tracking-tight leading-tight">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight">
                     Your Portfolio CMS, Simplified
                 </h1>
                 <p className="text-gray-600 text-lg md:text-xl">

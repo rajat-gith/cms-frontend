@@ -39,8 +39,8 @@ export default function RootLayout({
                 <body className="h-dvh flex flex-col overflow-hidden">
                     <Navbar />
                     <UserProvider>
-                        <div className="flex-1 overflow-auto">
-                            <main className="min-h-full p-4">{children}</main>
+                        <div className="flex-1 min-h-0 overflow-auto">
+                            <main className="h-full min-h-full">{children}</main>
                         </div>
                     </UserProvider>
                     <Toaster richColors />

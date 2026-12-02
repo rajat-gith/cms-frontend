@@ -351,9 +351,9 @@ export function EducationForm({
 				)}
 			</div>
 
-			<div className="flex gap-2 pt-4">
+			<div className="flex flex-col sm:flex-row gap-2 pt-4">
 				<Button
-					className="cursor-pointer"
+					className="cursor-pointer w-full sm:w-auto"
 					type="submit"
 					disabled={isLoading}
 				>
@@ -362,7 +362,7 @@ export function EducationForm({
 				<Button
 					type="button"
 					variant="outline"
-					className="cursor-pointer"
+					className="cursor-pointer w-full sm:w-auto"
 					onClick={onCancel}
 					disabled={isLoading}
 				>

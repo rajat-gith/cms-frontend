@@ -166,7 +166,6 @@ function BlogFormContent() {
 			}
 			router.push("/dashboard/blog");
 		} catch (error) {
-			console.error("Blog form error:", error);
 			toast.error(
 				isEdit
 					? "Failed to update blog post"
@@ -194,7 +193,6 @@ function BlogFormContent() {
 				router.push("/dashboard/blog");
 			}
 		} catch (error) {
-			console.error("Save draft error:", error);
 			toast.error("Failed to save draft");
 		}
 	};

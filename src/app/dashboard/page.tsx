@@ -5,10 +5,10 @@ import { BadgeCheck, Edit3, UploadCloud, LayoutDashboard } from "lucide-react";
 
 export default function DashboardPage() {
     return (
-        <div className="min-h-screen bg-white px-6 py-12 space-y-12">
+        <div className="bg-white px-4 sm:px-6 py-8 sm:py-12 space-y-12">
             {/* Welcome Section */}
             <section className="text-center space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight">
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
                     Welcome to Your CMS Dashboard
                 </h1>
                 <p className="text-gray-600 text-lg">

@@ -45,7 +45,6 @@ export default function LoginForm() {
 			toast.success("Logged in successfully!");
 			router.push("/dashboard");
 		} catch (err) {
-			console.error(err);
 			toast.error("Login failed. Please check your credentials.");
 		} finally {
 			setLoading(false);
@@ -58,7 +57,6 @@ export default function LoginForm() {
 		try {
 			await googleLogin();
 		} catch (err) {
-			console.error(err);
 			toast.error("Google login failed. Please try again.");
 			setLoading(false);
 		}

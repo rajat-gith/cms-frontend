@@ -10,7 +10,6 @@ import axios from "@/lib/axios";
 export const useUserExtraModules = () => {
 	const token = Cookies.get("token");
 	if (!token) {
-		console.warn("No token found, skipping extra module fetch");
 		return;
 	}
 	const setModule = useUserModuleStore((s) => s.setModule);
@@ -26,7 +25,6 @@ export const useUserExtraModules = () => {
 					});
 					setModule(key, res.data.data);
 				} catch (err) {
-					console.error(`Failed to fetch ${key}`, err);
 				}
 			}
 		};

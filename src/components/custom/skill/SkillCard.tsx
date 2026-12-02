@@ -41,7 +41,6 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 			toast.success("Skill deleted successfully");
 			setShowDeleteDialog(false);
 		} catch (error) {
-			console.error("Error deleting skill:", error);
 			toast.error("Failed to delete skill");
 		}
 	};

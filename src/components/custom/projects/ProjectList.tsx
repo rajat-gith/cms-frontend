@@ -96,27 +96,27 @@ const ProjectList: React.FC<ProjectListProps> = ({
 
 	if (loading) {
 		return (
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+			<div className="grid grid-cols-1 gap-4">
 				{[...Array(6)].map((_, index) => (
 					<div
 						key={index}
-						className="bg-white rounded-lg border shadow-sm animate-pulse"
+						className="border rounded-lg animate-pulse"
 					>
-						<div className="p-6">
-							<div className="h-6 bg-gray-200 rounded mb-2"></div>
-							<div className="h-4 bg-gray-200 rounded w-1/2 mb-4"></div>
-							<div className="h-4 bg-gray-200 rounded mb-2"></div>
-							<div className="h-4 bg-gray-200 rounded mb-4"></div>
+						<div className="p-4">
+							<div className="h-6 bg-muted rounded mb-2"></div>
+							<div className="h-4 bg-muted rounded w-1/2 mb-4"></div>
+							<div className="h-4 bg-muted rounded mb-2"></div>
+							<div className="h-4 bg-muted rounded mb-4"></div>
 							<div className="flex gap-2 mb-4">
-								<div className="h-6 bg-gray-200 rounded w-16"></div>
-								<div className="h-6 bg-gray-200 rounded w-20"></div>
-								<div className="h-6 bg-gray-200 rounded w-14"></div>
+								<div className="h-6 bg-muted rounded w-16"></div>
+								<div className="h-6 bg-muted rounded w-20"></div>
+								<div className="h-6 bg-muted rounded w-14"></div>
 							</div>
 						</div>
-						<div className="px-6 py-4 bg-gray-50 border-t">
+						<div className="px-4 py-3 bg-muted/50 border-t">
 							<div className="flex gap-4">
-								<div className="h-4 bg-gray-200 rounded w-12"></div>
-								<div className="h-4 bg-gray-200 rounded w-16"></div>
+								<div className="h-4 bg-muted rounded w-12"></div>
+								<div className="h-4 bg-muted rounded w-16"></div>
 							</div>
 						</div>
 					</div>
@@ -128,9 +128,9 @@ const ProjectList: React.FC<ProjectListProps> = ({
 	if (filteredProjects.length === 0) {
 		return (
 			<div className="text-center py-12">
-				<div className="bg-gray-50 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+				<div className="bg-muted rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
 					<svg
-						className="w-12 h-12 text-gray-400"
+						className="w-12 h-12 text-muted-foreground"
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
@@ -143,12 +143,12 @@ const ProjectList: React.FC<ProjectListProps> = ({
 						/>
 					</svg>
 				</div>
-				<h3 className="text-lg font-medium text-gray-900 mb-2">
+				<h3 className="text-lg font-medium text-foreground mb-2">
 					{projects.length === 0
 						? "No projects yet"
 						: "No projects match your filters"}
 				</h3>
-				<p className="text-gray-600 mb-4">
+				<p className="text-muted-foreground mb-4">
 					{projects.length === 0
 						? "Create your first project to get started."
 						: "Try adjusting your search criteria or clear the filters."}
@@ -156,7 +156,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
 				{projects.length > 0 && filteredProjects.length === 0 && (
 					<button
 						onClick={() => window.location.reload()} // This would be replaced with proper filter clearing
-						className="text-blue-600 hover:text-blue-700 font-medium"
+						className="text-primary hover:underline font-medium"
 					>
 						Clear all filters
 					</button>
@@ -169,12 +169,12 @@ const ProjectList: React.FC<ProjectListProps> = ({
 		<div>
 			{/* Results Summary */}
 			<div className="mb-6 flex justify-between items-center">
-				<p className="text-sm text-gray-600">
+				<p className="text-sm text-muted-foreground">
 					Showing {filteredProjects.length} of {projects.length}{" "}
 					projects
 				</p>
 				{filteredProjects.length !== projects.length && (
-					<p className="text-sm text-blue-600">
+					<p className="text-sm text-muted-foreground">
 						{projects.length - filteredProjects.length} projects
 						filtered out
 					</p>
@@ -182,7 +182,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
 			</div>
 
 			{/* Project Grid */}
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+			<div className="grid grid-cols-1 gap-4">
 				{filteredProjects.map((project) => (
 					<ProjectCard
 						key={project.id}

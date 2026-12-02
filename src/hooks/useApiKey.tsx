@@ -48,7 +48,6 @@ export function useApiKeys() {
 
             setApiCredentials(res.data.credentials);
         } catch (err: any) {
-            console.error("Failed to fetch API credentials:", err);
             setError("Failed to load API credentials.");
         } finally {
             setLoading(false);
@@ -71,7 +70,6 @@ export function useApiKeys() {
                     setCopiedStates((prev) => ({ ...prev, [copyId]: false }));
                 }, 2000);
             } catch (err) {
-                console.error("Failed to copy to clipboard:", err);
                 toast.error("Failed to copy to clipboard");
             }
         },
@@ -124,7 +122,6 @@ export function useApiKeys() {
                 "API key generated successfully! Copy the secret now - it won't be shown again."
             );
         } catch (err: any) {
-            console.error("API key generation failed:", err);
             const errorMessage =
                 err.response?.data?.message ||
                 err.message ||
@@ -164,7 +161,6 @@ export function useApiKeys() {
                     );
                 }
             } catch (err: any) {
-                console.error("Delete failed:", err);
                 const errorMessage =
                     err.response?.data?.message ||
                     err.message ||

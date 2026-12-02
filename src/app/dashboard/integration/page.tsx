@@ -98,7 +98,7 @@ export default function IntegrationPage() {
     };
 
     return (
-        <div className="container mx-auto py-6 sm:py-8 px-4 max-w-6xl">
+        <div className="container mx-auto py-6 sm:py-8 px-4 max-w-4xl">
             <div className="mb-6 sm:mb-8">
                 <h1 className="text-2xl sm:text-3xl font-bold mb-2">
                     Public API Integration

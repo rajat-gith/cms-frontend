@@ -2,6 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import { X, Plus, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import {
+	Dialog,
+	DialogContent,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
 import { Project, ProjectFormData, TeamMember } from "@/types/index";
 
 interface ProjectFormProps {
@@ -158,30 +168,22 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 	};
 
 	return (
-		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-			<div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-				<div className="p-4 sm:p-6 border-b">
-					<div className="flex justify-between items-center">
-						<h2 className="text-lg sm:text-xl font-semibold">
-							{project ? "Edit Project" : "Create New Project"}
-						</h2>
-						<button
-							onClick={onCancel}
-							className="p-2 hover:bg-gray-100 rounded-full"
-						>
-							<X size={20} />
-						</button>
-					</div>
-				</div>
+		<Dialog open onOpenChange={(open) => !open && onCancel()}>
+			<DialogContent className="sm:max-w-2xl max-h-[90dvh] overflow-y-auto">
+				<DialogHeader>
+					<DialogTitle>
+						{project ? "Edit Project" : "Add New Project"}
+					</DialogTitle>
+				</DialogHeader>
 
-				<form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
+				<form onSubmit={handleSubmit} className="space-y-6">
 					{/* Basic Information */}
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div>
-							<label className="block text-sm font-medium mb-2">
+							<Label className="mb-2">
 								Title *
-							</label>
-							<input
+							</Label>
+							<Input
 								type="text"
 								required
 								value={formData.title}
@@ -191,14 +193,13 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 										title: e.target.value,
 									})
 								}
-								className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 							/>
 						</div>
 						<div>
-							<label className="block text-sm font-medium mb-2">
+							<Label className="mb-2">
 								Role
-							</label>
-							<input
+							</Label>
+							<Input
 								type="text"
 								value={formData.role}
 								onChange={(e) =>
@@ -207,16 +208,15 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 										role: e.target.value,
 									})
 								}
-								className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 							/>
 						</div>
 					</div>
 
 					<div>
-						<label className="block text-sm font-medium mb-2">
+						<Label className="mb-2">
 							Description
-						</label>
-						<textarea
+						</Label>
+						<Textarea
 							rows={4}
 							value={formData.description}
 							onChange={(e) =>
@@ -225,16 +225,15 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 									description: e.target.value,
 								})
 							}
-							className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 						/>
 					</div>
 
 					{/* Project Type and Team Size */}
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div>
-							<label className="block text-sm font-medium mb-2">
+							<Label className="mb-2">
 								Project Type
-							</label>
+							</Label>
 							<select
 								value={formData.projectType}
 								onChange={(e) =>
@@ -245,17 +244,16 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											| "group",
 									})
 								}
-								className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 							>
 								<option value="individual">Individual</option>
 								<option value="group">Group</option>
 							</select>
 						</div>
 						<div>
-							<label className="block text-sm font-medium mb-2">
+							<Label className="mb-2">
 								Team Size
-							</label>
-							<input
+							</Label>
+							<Input
 								type="number"
 								min="1"
 								value={formData.teamSize || ""}
@@ -269,49 +267,43 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 												: parseInt(value),
 									});
 								}}
-								className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 							/>
 						</div>
 					</div>
 
 					{/* Technologies */}
 					<div>
-						<label className="block text-sm font-medium mb-2">
+						<Label className="mb-2">
 							Technologies
-						</label>
+						</Label>
 						<div className="flex gap-2 mb-2">
-							<input
+							<Input
 								type="text"
 								value={newTechnology}
 								onChange={(e) =>
 									setNewTechnology(e.target.value)
 								}
-								placeholder="Add technology"
-								className="flex-1 p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+								placeholder="Add technology" className="flex-1"
 								onKeyPress={(e) =>
 									e.key === "Enter" &&
 									(e.preventDefault(), addTechnology())
 								}
 							/>
-							<button
-								type="button"
-								onClick={addTechnology}
-								className="px-4 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-							>
-								<Plus size={16} />
-							</button>
+							<Button type="button" onClick={addTechnology} variant="outline" size="sm">
+								<Plus className="h-4 w-4" />
+							</Button>
 						</div>
 						<div className="flex flex-wrap gap-2">
 							{formData.technologies.map((tech) => (
 								<span
 									key={tech}
-									className="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
+									className="inline-flex items-center gap-1 px-3 py-1 bg-secondary text-secondary-foreground rounded-full text-sm"
 								>
 									{tech}
 									<button
 										type="button"
 										onClick={() => removeTechnology(tech)}
-										className="hover:bg-blue-200 rounded-full p-0.5"
+										className="hover:bg-accent rounded-full p-0.5"
 									>
 										<X size={12} />
 									</button>
@@ -323,10 +315,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					{/* Links */}
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div>
-							<label className="block text-sm font-medium mb-2">
+							<Label className="mb-2">
 								Repository Link
-							</label>
-							<input
+							</Label>
+							<Input
 								type="url"
 								value={formData.repositoryLink}
 								onChange={(e) =>
@@ -335,14 +327,13 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 										repositoryLink: e.target.value,
 									})
 								}
-								className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 							/>
 						</div>
 						<div>
-							<label className="block text-sm font-medium mb-2">
+							<Label className="mb-2">
 								Live Demo Link
-							</label>
-							<input
+							</Label>
+							<Input
 								type="url"
 								value={formData.liveDemoLink}
 								onChange={(e) =>
@@ -351,16 +342,15 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 										liveDemoLink: e.target.value,
 									})
 								}
-								className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 							/>
 						</div>
 					</div>
 
 					<div>
-						<label className="block text-sm font-medium mb-2">
+						<Label className="mb-2">
 							Other Links
-						</label>
-						<input
+						</Label>
+						<Input
 							type="text"
 							value={formData.otherLinks}
 							onChange={(e) =>
@@ -369,21 +359,20 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 									otherLinks: e.target.value,
 								})
 							}
-							className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 						/>
 					</div>
 
 					{/* Duration */}
 					<div>
-						<label className="block text-sm font-medium mb-2">
+						<Label className="mb-2">
 							Duration
-						</label>
+						</Label>
 						<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 							<div>
-								<label className="block text-xs text-gray-600 mb-1">
+								<Label className="text-xs text-muted-foreground mb-1">
 									Start Date
-								</label>
-								<input
+								</Label>
+								<Input
 									type="date"
 									required
 									value={formData.duration.startDate
@@ -400,14 +389,13 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											},
 										})
 									}
-									className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 								/>
 							</div>
 							<div>
-								<label className="block text-xs text-gray-600 mb-1">
+								<Label className="text-xs text-muted-foreground mb-1">
 									End Date
-								</label>
-								<input
+								</Label>
+								<Input
 									type="date"
 									disabled={formData.duration.isOngoing}
 									value={
@@ -426,7 +414,6 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											},
 										})
 									}
-									className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100"
 								/>
 							</div>
 							<div className="flex items-center">
@@ -443,7 +430,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 												},
 											})
 										}
-										className="w-4 h-4 text-blue-600"
+										className="w-4 h-4"
 									/>
 									<span className="text-sm">Ongoing</span>
 								</label>
@@ -453,37 +440,32 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 
 					{/* Achievements */}
 					<div>
-						<label className="block text-sm font-medium mb-2">
+						<Label className="mb-2">
 							Achievements
-						</label>
+						</Label>
 						<div className="flex gap-2 mb-2">
-							<input
+							<Input
 								type="text"
 								value={newAchievement}
 								onChange={(e) =>
 									setNewAchievement(e.target.value)
 								}
-								placeholder="Add achievement"
-								className="flex-1 p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+								placeholder="Add achievement" className="flex-1"
 								onKeyPress={(e) =>
 									e.key === "Enter" &&
 									(e.preventDefault(), addAchievement())
 								}
 							/>
-							<button
-								type="button"
-								onClick={addAchievement}
-								className="px-4 py-3 bg-green-600 text-white rounded-md hover:bg-green-700"
-							>
-								<Plus size={16} />
-							</button>
+							<Button type="button" onClick={addAchievement} variant="outline" size="sm">
+								<Plus className="h-4 w-4" />
+							</Button>
 						</div>
 						<div className="space-y-2">
 							{(formData.achievements || []).map(
 								(achievement, index) => (
 									<div
 										key={index}
-										className="flex items-center gap-2 p-2 bg-green-50 rounded-md"
+										className="flex items-center gap-2 p-2 bg-muted rounded-md"
 									>
 										<span className="flex-1 text-sm">
 											{achievement}
@@ -493,7 +475,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											onClick={() =>
 												removeAchievement(index)
 											}
-											className="p-1 hover:bg-green-200 rounded"
+											className="p-1 hover:bg-accent rounded"
 										>
 											<Trash2 size={16} />
 										</button>
@@ -507,16 +489,12 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					{formData.projectType === "group" && (
 						<div>
 							<div className="flex justify-between items-center mb-4">
-								<label className="block text-sm font-medium">
+								<Label>
 									Team Members
-								</label>
-								<button
-									type="button"
-									onClick={addTeamMember}
-									className="px-3 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-sm"
-								>
+								</Label>
+								<Button type="button" onClick={addTeamMember} variant="outline" size="sm">
 									Add Member
-								</button>
+								</Button>
 							</div>
 							<div className="space-y-4">
 								{formData.teamMembers.map((member, index) => (
@@ -539,7 +517,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											</button>
 										</div>
 										<div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-											<input
+											<Input
 												type="text"
 												placeholder="Name"
 												value={member.name}
@@ -550,9 +528,8 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 														e.target.value
 													)
 												}
-												className="p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 											/>
-											<input
+											<Input
 												type="url"
 												placeholder="LinkedIn URL"
 												value={member.linkedinURL || ""}
@@ -563,9 +540,8 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 														e.target.value
 													)
 												}
-												className="p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 											/>
-											<input
+											<Input
 												type="url"
 												placeholder="Twitter URL"
 												value={member.twitterURL || ""}
@@ -576,7 +552,6 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 														e.target.value
 													)
 												}
-												className="p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 											/>
 										</div>
 									</div>
@@ -586,30 +561,31 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					)}
 
 					{/* Form Actions */}
-					<div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 sm:gap-4 pt-6 border-t">
-						<button
-							type="button"
-							onClick={onCancel}
-							className="px-6 py-2 border border-gray-300 rounded-md hover:bg-gray-50 w-full sm:w-auto"
-						>
-							Cancel
-						</button>
-						<button
+					<div className="flex flex-col sm:flex-row gap-2 pt-4">
+						<Button
 							type="submit"
 							disabled={isLoading}
-							className={`px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 w-full sm:w-auto ${isLoading ? "opacity-50 cursor-not-allowed" : ""
-								}`}
+							className="cursor-pointer w-full sm:w-auto"
 						>
 							{isLoading
 								? "Saving..."
 								: project
 									? "Update Project"
-									: "Create Project"}
-						</button>
+									: "Add Project"}
+						</Button>
+						<Button
+							type="button"
+							variant="outline"
+							onClick={onCancel}
+							disabled={isLoading}
+							className="cursor-pointer w-full sm:w-auto"
+						>
+							Cancel
+						</Button>
 					</div>
 				</form>
-			</div>
-		</div>
+			</DialogContent>
+		</Dialog>
 	);
 };
 

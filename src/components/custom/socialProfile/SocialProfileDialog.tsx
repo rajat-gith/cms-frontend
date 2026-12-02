@@ -36,7 +36,7 @@ export function SocialProfileDialog({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="w-full sm:max-w-4xl max-w-md max-h-[90vh] overflow-y-auto p-4 break-words">
+            <DialogContent className="w-full sm:max-w-4xl max-w-md max-h-[90dvh] overflow-y-auto p-4 break-words">
                 <DialogHeader>
                     <DialogTitle className="text-lg sm:text-xl font-semibold">
                         {profile

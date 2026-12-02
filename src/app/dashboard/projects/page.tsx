@@ -7,6 +7,7 @@ import { useUserModules } from "@/hooks/useUserModules";
 import ProjectForm from "@/components/custom/projects/ProjectForm";
 import ProjectFiltersComponent from "@/components/custom/projects/ProjectFilters";
 import ProjectList from "@/components/custom/projects/ProjectList";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useUserModuleStore } from "@/store/user.store";
 
@@ -45,8 +46,8 @@ const ProjectsPage: React.FC = () => {
 			await fetchModule("projects");
 			// Note: This would need to be connected to your store
 			// For now, we'll use mock data
-		} catch (err) {
-			console.error("Failed to load projects:", err);
+		} catch {
+			toast.error("Failed to load projects");
 		}
 	};
 
@@ -119,77 +120,42 @@ const ProjectsPage: React.FC = () => {
 	};
 
 	return (
-		<div className="max-w-7xl mx-auto p-4 sm:p-6">
+		<div className="max-w-4xl mx-auto p-4 md:p-6 space-y-6">
 			{/* Header */}
-			<div className="mb-8">
-				<div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4">
-					<div>
-						<h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-							Projects
-						</h1>
-						<p className="text-gray-600 mt-2">
-							Manage and showcase your projects
-						</p>
-					</div>
-					<div className="flex flex-col sm:flex-row gap-3">
-						<button
-							onClick={exportProjects}
-							className="flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-						>
-							<Download size={16} />
-							Export
-						</button>
-						<button
-							onClick={() => setShowForm(true)}
-							className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-						>
-							<Plus size={16} />
-							Add Project
-						</button>
-					</div>
+			<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+				<h2 className="text-2xl font-semibold">Your Projects</h2>
+				<div className="flex flex-col sm:flex-row gap-2">
+					<Button
+						variant="outline"
+						onClick={exportProjects}
+						className="cursor-pointer w-full sm:w-auto"
+					>
+						<Download className="h-4 w-4 mr-2" />
+						Export
+					</Button>
+					<Button
+						onClick={() => setShowForm(true)}
+						className="cursor-pointer w-full sm:w-auto"
+					>
+						<Plus className="h-4 w-4 mr-2" />
+						Add Project
+					</Button>
 				</div>
+			</div>
 
-				{/* Stats */}
-				<div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-					<div className="bg-white p-4 rounded-lg border">
-						<div className="text-2xl font-bold text-blue-600">
-							{projects.length}
-						</div>
-						<div className="text-sm text-gray-600">
-							Total Projects
-						</div>
+			{/* Stats */}
+			<div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+				{[
+					["Total Projects", projects.length],
+					["Individual", projects.filter((p) => p.projectType === "individual").length],
+					["Group Projects", projects.filter((p) => p.projectType === "group").length],
+					["Technologies", availableTechnologies.length],
+				].map(([label, value]) => (
+					<div key={label} className="border rounded-lg p-4">
+						<div className="text-2xl font-semibold">{value}</div>
+						<div className="text-sm text-muted-foreground">{label}</div>
 					</div>
-					<div className="bg-white p-4 rounded-lg border">
-						<div className="text-2xl font-bold text-green-600">
-							{
-								projects.filter(
-									(p) => p.projectType === "individual"
-								).length
-							}
-						</div>
-						<div className="text-sm text-gray-600">Individual</div>
-					</div>
-					<div className="bg-white p-4 rounded-lg border">
-						<div className="text-2xl font-bold text-purple-600">
-							{
-								projects.filter(
-									(p) => p.projectType === "group"
-								).length
-							}
-						</div>
-						<div className="text-sm text-gray-600">
-							Group Projects
-						</div>
-					</div>
-					<div className="bg-white p-4 rounded-lg border">
-						<div className="text-2xl font-bold text-orange-600">
-							{availableTechnologies.length}
-						</div>
-						<div className="text-sm text-gray-600">
-							Technologies
-						</div>
-					</div>
-				</div>
+				))}
 			</div>
 
 			{/* Filters */}
@@ -201,8 +167,8 @@ const ProjectsPage: React.FC = () => {
 
 			{/* Error State */}
 			{error && (
-				<div className="bg-red-50 border border-red-200 rounded-md p-4 mb-6">
-					<div className="text-red-800">{error}</div>
+				<div className="border border-destructive/30 bg-destructive/10 rounded-lg p-4">
+					<div className="text-destructive text-sm">{error}</div>
 				</div>
 			)}
 

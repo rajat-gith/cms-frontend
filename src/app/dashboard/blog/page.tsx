@@ -71,7 +71,7 @@ export default function BlogsPage() {
 
 	if (loading) {
 		return (
-			<div className="container mx-auto p-6 max-w-7xl">
+			<div className="container mx-auto p-6 max-w-4xl">
 				<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 					<div>
 						<Skeleton className="h-8 w-32 mb-2" />
@@ -109,7 +109,7 @@ export default function BlogsPage() {
 	}
 
 	return (
-		<div className="container mx-auto p-4 sm:p-6 max-w-7xl">
+		<div className="container mx-auto p-4 sm:p-6 max-w-4xl">
 			{/* Header */}
 			<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 				<div>

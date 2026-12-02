@@ -43,7 +43,6 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 	const [searchTerm, setSearchTerm] = useState("");
 	const [sortBy, setSortBy] = useState<SortOption>("issueDate");
 	const [filterBy, setFilterBy] = useState<FilterOption>("all");
-	console.log(certifications);
 
 	const filteredAndSortedCertifications = useMemo(() => {
 		const filtered = certifications.filter((cert) => {

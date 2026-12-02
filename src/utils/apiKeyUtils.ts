@@ -23,7 +23,6 @@ export const copyToClipboard = async (
         const copyId = credId ? `${credId}-${type}` : type;
         return copyId;
     } catch (error) {
-        console.error("Failed to copy to clipboard:", error);
         toast.error("Failed to copy to clipboard");
         throw error;
     }

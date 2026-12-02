@@ -33,7 +33,7 @@ export default function Navbar() {
             className="shrink-0 w-full z-50 border-b border-white/20 bg-background/95"
             style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
-            <div className="h-16 px-6 flex items-center justify-between">
+            <div className="h-16 px-4 sm:px-6 flex items-center justify-between">
                 <div
                     className="flex items-center gap-3 cursor-pointer"
                     onClick={handleLogoClick}

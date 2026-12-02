@@ -71,13 +71,11 @@ export function useUserModules() {
 				let moduleData = res.data?.data ?? res.data?.[key] ?? res.data;
 
 				if (!Array.isArray(moduleData)) {
-					console.warn(`Expected array for ${key}, got:`, moduleData);
 					moduleData = []; // fallback to empty array
 				}
 
 				setModule(key, moduleData);
 			} catch (err) {
-				console.error(`Failed to fetch ${key}:`, err);
 				setError(`Failed to fetch ${key}`);
 				toast.error(`Failed to load ${key}`);
 			} finally {
@@ -131,16 +129,10 @@ export function useUserModules() {
 
 				// Last resort - use response as-is
 				if (!newItem) {
-					console.warn(
-						`Unexpected API response structure for ${key}:`,
-						res.data
-					);
 					newItem = res.data;
 				}
 
 				if (!newItem?._id && !newItem?.id) {
-					console.error(`Created ${key} item missing ID:`, newItem);
-					console.error(`Full response:`, res.data);
 					throw new Error(`Invalid response: missing ID field`);
 				}
 
@@ -148,7 +140,6 @@ export function useUserModules() {
 				// toast.success(`${key} item created successfully`);
 				return newItem;
 			} catch (err) {
-				console.error(`Failed to create ${key}:`, err);
 				setError(`Failed to create ${key}`);
 				toast.error(`Failed to create ${key} item`);
 				throw err;
@@ -178,7 +169,6 @@ export function useUserModules() {
 				await fetchModule(key);
 				toast.success(`${key} item updated successfully`);
 			} catch (err) {
-				console.error(`Failed to update ${key}:`, err);
 				setError(`Failed to update ${key}`);
 				toast.error(`Failed to update ${key} item`);
 				throw err;
@@ -202,7 +192,6 @@ export function useUserModules() {
 				removeItem(key, id);
 				toast.success(`${key} item deleted successfully`);
 			} catch (err) {
-				console.error(`Failed to delete ${key}:`, err);
 				setError(`Failed to delete ${key}`);
 				toast.error(`Failed to delete ${key} item`);
 				throw err;

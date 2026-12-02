@@ -43,7 +43,6 @@ export function useExperienceForm() {
 			}
 			closeDialog();
 		} catch (error) {
-			console.error("Experience form error:", error);
 			toast.error(
 				editingExperience
 					? "Failed to update experience"

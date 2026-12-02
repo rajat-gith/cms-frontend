@@ -2,7 +2,7 @@ import SignupForm from "@/components/forms/SignUpForm";
 
 export default function SignUpPage() {
 	return (
-		<div className="flex items-center justify-center min-h-screen bg-gray-100 p-4">
+		<div className="flex items-center justify-center min-h-full bg-gray-100 p-4">
 			<SignupForm />
 		</div>
 	);

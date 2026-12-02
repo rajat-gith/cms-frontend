@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import axios from "@/lib/axios";
 import { useGoogleLogin } from "@react-oauth/google";
+import { toast } from "sonner";
 import Cookies from "js-cookie";
 import { useUserStore } from "@/store/user.store";
 import { useUserProfile } from "@/hooks/useUserProfile";
@@ -65,8 +66,8 @@ export function useAuth() {
 				});
 				const token = response.data.token;
 				await postLogin(token);
-			} catch (err) {
-				console.error("Google auth error", err);
+			} catch {
+				toast.error("Google login failed. Please try again.");
 			}
 		}
 
@@ -74,8 +75,8 @@ export function useAuth() {
 
 	const googleSignup = useGoogleLogin({
 		onSuccess: handleGoogleSuccess,
-		onError: (err) => {
-			console.error("Google login failed", err);
+		onError: () => {
+			toast.error("Google login failed. Please try again.");
 		},
 		flow: "auth-code",
 	});

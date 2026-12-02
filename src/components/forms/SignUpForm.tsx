@@ -45,7 +45,6 @@ export default function SignupForm() {
 			toast.success("Account created successfully!");
 			router.push("/dashboard");
 		} catch (err) {
-			console.error(err);
 			toast.error("Signup failed. Please try again.");
 		} finally {
 			setLoading(false);
@@ -58,7 +57,6 @@ export default function SignupForm() {
 		try {
 			await googleSignup();
 		} catch (err) {
-			console.error(err);
 			toast.error("Google signup failed. Please try again.");
 			setLoading(false);
 		}
