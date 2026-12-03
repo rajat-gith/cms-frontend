@@ -133,6 +133,13 @@ print(data)`;
                         <li>• Rate limiting may apply</li>
                         <li>• Use HTTPS for production</li>
                         <li>• Never expose credentials in URLs</li>
+                        <li>
+                            • Text fields like descriptions keep line breaks as{" "}
+                            <code className="bg-muted px-1 rounded">\n</code>. To show
+                            them, render with CSS{" "}
+                            <code className="bg-muted px-1 rounded">white-space: pre-line</code>{" "}
+                            (Tailwind: <code className="bg-muted px-1 rounded">whitespace-pre-line</code>)
+                        </li>
                     </ul>
                 </CardContent>
             </Card>

@@ -98,7 +98,7 @@ export function ExtraModuleCard({
             )}
 
             {volunteering.description && (
-                <p className="text-sm text-muted-foreground mb-3 line-clamp-3">
+                <p className="text-sm text-muted-foreground mb-3 line-clamp-3 whitespace-pre-line">
                     {volunteering.description}
                 </p>
             )}
@@ -159,7 +159,7 @@ export function ExtraModuleCard({
             )}
 
             {extracurricular.description && (
-                <p className="text-sm text-muted-foreground line-clamp-3">
+                <p className="text-sm text-muted-foreground line-clamp-3 whitespace-pre-line">
                     {extracurricular.description}
                 </p>
             )}
@@ -178,7 +178,7 @@ export function ExtraModuleCard({
             </div>
 
             {interest.description && (
-                <p className="text-sm text-muted-foreground line-clamp-3">
+                <p className="text-sm text-muted-foreground line-clamp-3 whitespace-pre-line">
                     {interest.description}
                 </p>
             )}
@@ -217,7 +217,7 @@ export function ExtraModuleCard({
             )}
 
             {award.description && (
-                <p className="text-sm text-muted-foreground mb-3 line-clamp-3">
+                <p className="text-sm text-muted-foreground mb-3 line-clamp-3 whitespace-pre-line">
                     {award.description}
                 </p>
             )}

@@ -103,7 +103,7 @@ export function ExperienceCard({
 					</div>
 
 					{experience.description && (
-						<p className="text-sm text-gray-700 dark:text-gray-300 break-words line-clamp-3">
+						<p className="text-sm text-gray-700 dark:text-gray-300 break-words line-clamp-3 whitespace-pre-line">
 							{experience.description}
 						</p>
 					)}

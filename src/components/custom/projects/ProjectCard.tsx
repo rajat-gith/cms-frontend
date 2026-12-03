@@ -116,7 +116,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
 
         {/* Description */}
         {project.description && (
-          <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+          <p className="text-gray-600 text-sm mb-4 line-clamp-3 whitespace-pre-line">
             {project.description}
           </p>
         )}
