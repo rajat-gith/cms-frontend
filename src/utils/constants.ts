@@ -11,6 +11,7 @@ import {
     Target,
     FileText,
     Cable,
+    Sparkles,
 } from "lucide-react";
 
 export const PROFILE_FORM_INITIAL_VALUES = {
@@ -36,6 +37,11 @@ export const SIDEBAR_MENU_ITEMS = [
         label: "Integration",
         icon: Cable,
         href: "/dashboard/integration",
+    },
+    {
+        label: "AI Copilot",
+        icon: Sparkles,
+        href: "/dashboard/aiCopilot",
     },
     {
         label: "Education",
