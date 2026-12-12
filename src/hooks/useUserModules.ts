@@ -50,11 +50,18 @@ const getModuleEndpoint = (key: keyof UserModules): string => {
 	return regularModuleToEndpoint[key] || key;
 };
 
+// Finds the saved item in a create/update response. Endpoints wrap it
+// differently: { data }, { project } or the bare object.
+const getSavedItem = (body: any) =>
+	[body?.data, body?.project, body].find((item) => item?._id ?? item?.id);
+
+// Create, update and delete don't show toasts. They rethrow, and the page that
+// called them reports the result, so each action gets exactly one toast.
 export function useUserModules() {
 	const token = Cookies.get("token");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-	const { setModule, addItem, removeItem } = useUserModuleStore();
+	const { setModule, addItem, updateItem, removeItem } = useUserModuleStore();
 
 	const fetchModule = useCallback(
 		async <T extends keyof UserModules>(key: T) => {
@@ -99,50 +106,13 @@ export function useUserModules() {
 					headers: { Authorization: `Bearer ${token}` },
 				});
 
-				let newItem;
-
-				// For extra modules, the response structure might be different
-				if (isExtraModule(key)) {
-					// Try common response structures for extra modules
-					if (res.data?.data) {
-						newItem = res.data.data;
-					} else if (res.data?.result) {
-						newItem = res.data.result;
-					} else if (res.data?._id) {
-						newItem = res.data;
-					}
-				} else {
-					// Handle regular modules with existing logic
-					const possibleKeys = ["data", key];
-					for (const responseKey of possibleKeys) {
-						if (res.data?.[responseKey]) {
-							newItem = res.data[responseKey];
-							break;
-						}
-					}
-
-					// Fallback to direct object if it has _id
-					if (!newItem && res.data?._id) {
-						newItem = res.data;
-					}
-				}
-
-				// Last resort - use response as-is
+				const newItem = getSavedItem(res.data);
 				if (!newItem) {
-					newItem = res.data;
-				}
-
-				if (!newItem?._id && !newItem?.id) {
 					throw new Error(`Invalid response: missing ID field`);
 				}
 
 				addItem(key, newItem);
-				// toast.success(`${key} item created successfully`);
 				return newItem;
-			} catch (err) {
-				setError(`Failed to create ${key}`);
-				toast.error(`Failed to create ${key} item`);
-				throw err;
 			} finally {
 				setLoading(false);
 			}
@@ -165,18 +135,19 @@ export function useUserModules() {
 					headers: { Authorization: `Bearer ${token}` },
 				});
 
-				// Refresh the module data after update
-				await fetchModule(key);
-				toast.success(`${key} item updated successfully`);
-			} catch (err) {
-				setError(`Failed to update ${key}`);
-				toast.error(`Failed to update ${key} item`);
-				throw err;
+				// Use the item the API sent back. Fetching the whole list
+				// again would make every save wait for a second request.
+				const savedItem = getSavedItem(res.data);
+				if (savedItem) {
+					updateItem(key, id, savedItem);
+				} else {
+					await fetchModule(key);
+				}
 			} finally {
 				setLoading(false);
 			}
 		},
-		[fetchModule, token]
+		[fetchModule, updateItem, token]
 	);
 
 	const deleteModuleItem = useCallback(
@@ -186,15 +157,10 @@ export function useUserModules() {
 			setError(null);
 			try {
 				const endpoint = getModuleEndpoint(key);
-				const res = await axios.delete(`/${endpoint}/${id}`, {
+				await axios.delete(`/${endpoint}/${id}`, {
 					headers: { Authorization: `Bearer ${token}` },
 				});
 				removeItem(key, id);
-				toast.success(`${key} item deleted successfully`);
-			} catch (err) {
-				setError(`Failed to delete ${key}`);
-				toast.error(`Failed to delete ${key} item`);
-				throw err;
 			} finally {
 				setLoading(false);
 			}

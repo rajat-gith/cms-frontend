@@ -76,6 +76,7 @@ print(data)`;
                                 variant="ghost"
                                 className="absolute top-2 right-2"
                                 onClick={() => copyCode(jsExample)}
+                                aria-label="Copy JavaScript example"
                             >
                                 <Copy className="h-3 w-3" />
                             </Button>
@@ -93,6 +94,7 @@ print(data)`;
                                 variant="ghost"
                                 className="absolute top-2 right-2"
                                 onClick={() => copyCode(curlExample)}
+                                aria-label="Copy cURL example"
                             >
                                 <Copy className="h-3 w-3" />
                             </Button>
@@ -110,6 +112,7 @@ print(data)`;
                                 variant="ghost"
                                 className="absolute top-2 right-2"
                                 onClick={() => copyCode(pythonExample)}
+                                aria-label="Copy Python example"
                             >
                                 <Copy className="h-3 w-3" />
                             </Button>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import * as React from "react";
 import {
 	Dialog,
@@ -30,7 +30,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
+import { RemovableTag } from "@/components/custom/RemovableTag";
 import {
 	experienceFormSchema,
 	type ExperienceFormData,
@@ -345,9 +345,12 @@ export function ExperienceForm({
 						/>
 
 						<div className="space-y-3">
-							<FormLabel>Technologies Used</FormLabel>
+							<FormLabel htmlFor="experience-technology">
+								Technologies Used
+							</FormLabel>
 							<div className="flex gap-2">
 								<Input
+									id="experience-technology"
 									value={techInput}
 									onChange={(e) =>
 										setTechInput(e.target.value)
@@ -359,6 +362,7 @@ export function ExperienceForm({
 								<Button
 									type="button"
 									onClick={handleAddTechnology}
+									aria-label="Add technology"
 									variant="outline"
 									size="sm"
 								>
@@ -369,22 +373,13 @@ export function ExperienceForm({
 							{technologies.length > 0 && (
 								<div className="flex flex-wrap gap-2">
 									{technologies.map((tech) => (
-										<Badge
+										<RemovableTag
 											key={tech}
-											variant="secondary"
-											className="text-sm"
-										>
-											{tech}
-											<button
-												type="button"
-												onClick={() =>
-													handleRemoveTechnology(tech)
-												}
-												className="ml-2 hover:text-red-600"
-											>
-												<X className="h-3 w-3" />
-											</button>
-										</Badge>
+											label={tech}
+											onRemove={() =>
+												handleRemoveTechnology(tech)
+											}
+										/>
 									))}
 								</div>
 							)}

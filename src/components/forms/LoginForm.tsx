@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -162,14 +163,12 @@ export default function LoginForm() {
 					{/* Sign Up Link */}
 					<p className="text-center text-sm text-gray-500">
 						Don't have an account?{" "}
-						<span
-							className="text-indigo-600 hover:underline cursor-pointer"
-							onClick={() =>
-								!loading && router.push("/auth/signup")
-							}
+						<Link
+							href="/auth/signup"
+							className="text-indigo-600 hover:underline"
 						>
 							Sign Up
-						</span>
+						</Link>
 					</p>
 				</div>
 			</div>

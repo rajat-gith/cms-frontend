@@ -21,6 +21,7 @@ import {
     Code,
     Plus,
 } from "lucide-react";
+import { isValidPhone } from "@/utils/validations";
 import type {
     SocialProfile,
     SocialProfileFormData,
@@ -94,8 +95,15 @@ export function SocialProfileForm({
         }
     }, [profile]);
 
+    const { phone } = formData.socials;
+    const hasPhoneError = Boolean(phone) && !isValidPhone(phone as string);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (hasPhoneError) {
+            document.getElementById("phone")?.focus();
+            return;
+        }
         await onSubmit(formData);
     };
 
@@ -196,7 +204,25 @@ export function SocialProfileForm({
                                             e.target.value
                                         )
                                     }
+                                    aria-invalid={
+                                        key === "phone" && hasPhoneError
+                                    }
+                                    aria-describedby={
+                                        key === "phone" && hasPhoneError
+                                            ? "phone-error"
+                                            : undefined
+                                    }
                                 />
+                                {key === "phone" && hasPhoneError && (
+                                    <p
+                                        id="phone-error"
+                                        role="alert"
+                                        className="text-sm text-red-600"
+                                    >
+                                        Enter a valid phone number, e.g. +91
+                                        98765 43210
+                                    </p>
+                                )}
                             </div>
                         ))}
                 </CardContent>

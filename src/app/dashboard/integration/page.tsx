@@ -88,13 +88,8 @@ export default function IntegrationPage() {
     };
 
     const getFullUrl = (endpoint: string) => {
-        const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-        if (!baseUrl) {
-            throw new Error(
-                "Backend URL is not defined in environment variables"
-            );
-        }
-        return `${baseUrl}${endpoint}`;
+        const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+        return `${baseUrl.trim().replace(/\/+$/, "")}${endpoint}`;
     };
 
     return (
@@ -104,8 +99,9 @@ export default function IntegrationPage() {
                     Public API Integration
                 </h1>
                 <p className="text-muted-foreground">
-                    Access your data through public URLs. Simply append your API
-                    key to any endpoint below.
+                    Read your data from any endpoint below. Send your API key
+                    and secret in the X-API-Key and X-API-Secret request
+                    headers.
                 </p>
             </div>
 
@@ -127,8 +123,8 @@ export default function IntegrationPage() {
                     <Alert>
                         <Globe className="h-4 w-4" />
                         <AlertDescription>
-                            All endpoints return JSON format only. Make sure to
-                            include your API key in the query parameters.
+                            All endpoints return JSON format only. Send your API
+                            key and secret as request headers, never in the URL.
                         </AlertDescription>
                     </Alert>
                 </div>

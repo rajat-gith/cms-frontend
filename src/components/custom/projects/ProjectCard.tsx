@@ -9,7 +9,7 @@ import { Project } from "@/types/index";
 interface ProjectCardProps {
   project: Project;
   onEdit: (project: Project) => void;
-  onDelete: (id: string) => void;
+  onDelete: (project: Project) => void;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) => {
@@ -88,7 +88,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               variant="ghost"
               size="sm"
               className="text-red-600 hover:text-red-700 cursor-pointer"
-              onClick={() => onDelete(project.id)}
+              onClick={() => onDelete(project)}
             >
               Delete
             </Button>

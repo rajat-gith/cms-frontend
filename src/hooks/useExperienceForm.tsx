@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { useUserModules } from "./useUserModules";
+import { getApiErrorMessage } from "@/lib/api-error";
 import type { Experience } from "@/types";
 import type { ExperienceFormData } from "@/types/experience-form";
 
@@ -44,23 +45,24 @@ export function useExperienceForm() {
 			closeDialog();
 		} catch (error) {
 			toast.error(
-				editingExperience
-					? "Failed to update experience"
-					: "Failed to add experience"
+				getApiErrorMessage(
+					error,
+					editingExperience
+						? "Failed to update experience"
+						: "Failed to add experience"
+				)
 			);
 		}
 	};
 
 	const handleDelete = async (id: string) => {
-		if (
-			window.confirm("Are you sure you want to delete this experience?")
-		) {
-			try {
-				await deleteModuleItem("experiences", id);
-				toast.success("Experience deleted successfully!");
-			} catch (error) {
-				toast.error("Failed to delete experience");
-			}
+		try {
+			await deleteModuleItem("experiences", id);
+			toast.success("Experience deleted successfully!");
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "Failed to delete experience")
+			);
 		}
 	};
 

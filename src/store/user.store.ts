@@ -54,8 +54,15 @@ type UserModuleStore = {
 		key: T,
 		item: UserModules[T][number]
 	) => void;
+	updateItem: <T extends keyof UserModules>(
+		key: T,
+		id: string,
+		item: UserModules[T][number]
+	) => void;
 	removeItem: <T extends keyof UserModules>(key: T, id: string) => void;
 };
+
+const getItemId = (item: any): string => item._id ?? item.id;
 
 export const useUserStore = create<UserStore>((set) => ({
 	userProfile: null,
@@ -147,7 +154,17 @@ export const useUserModuleStore = create<UserModuleStore>((set) => ({
 		set((state) => ({
 			modules: {
 				...state.modules,
-				[key]: [...state.modules[key], item],
+				// Newest first, the order the API returns lists in
+				[key]: [item, ...state.modules[key]],
+			},
+		})),
+	updateItem: (key, id, item) =>
+		set((state) => ({
+			modules: {
+				...state.modules,
+				[key]: state.modules[key].map((existing) =>
+					getItemId(existing) === id ? item : existing
+				),
 			},
 		})),
 	removeItem: (key, id) =>
@@ -155,7 +172,7 @@ export const useUserModuleStore = create<UserModuleStore>((set) => ({
 			modules: {
 				...state.modules,
 				[key]: state.modules[key].filter(
-					(item) => ((item as any)._id ?? (item as any).id) !== id
+					(item) => getItemId(item) !== id
 				),
 			},
 		})),

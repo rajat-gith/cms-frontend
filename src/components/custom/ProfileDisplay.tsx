@@ -42,22 +42,23 @@ export const ProfileDisplay = ({ user, onEdit }: ProfileDisplayProps) => {
 				</div>
 
 				<div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-					{["Country", "State/Province", "City"].map(
-						(label, index) => (
-							<div
-								key={index}
-								className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4"
-							>
-								<h3 className="text-sm text-gray-500 dark:text-gray-400">
-									{label}
-								</h3>
-								<p className="text-base font-medium text-gray-900 dark:text-white mt-1 break-words">
-									{user?.location?.[label.toLowerCase()] ||
-										"Not provided"}
-								</p>
-							</div>
-						)
-					)}
+					{[
+						{ label: "Country", value: user.location?.country },
+						{ label: "State/Province", value: user.location?.state },
+						{ label: "City", value: user.location?.city },
+					].map(({ label, value }) => (
+						<div
+							key={label}
+							className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4"
+						>
+							<h3 className="text-sm text-gray-500 dark:text-gray-400">
+								{label}
+							</h3>
+							<p className="text-base font-medium text-gray-900 dark:text-white mt-1 break-words">
+								{value || "Not provided"}
+							</p>
+						</div>
+					))}
 				</div>
 
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

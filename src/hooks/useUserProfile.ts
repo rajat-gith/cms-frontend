@@ -19,10 +19,12 @@ export function useUserProfile() {
         try {
             const token = Cookies.get("token");
             const pathname = window.location.pathname;
-            const publicRoutes = ["/", "/auth/login", "/auth/signup"];
+            // Same routes the middleware protects. Anything else, including
+            // the 404 page, can be seen without signing in.
+            const isProtected = /^\/(dashboard|profile)(\/|$)/.test(pathname);
 
             if (!token) {
-                if (!publicRoutes.includes(pathname)) {
+                if (isProtected) {
                     router.replace("/auth/login");
                 }
                 return;
@@ -36,7 +38,7 @@ export function useUserProfile() {
             });
 
             if (response.status === 403) {
-                if (!publicRoutes.includes(pathname)) {
+                if (isProtected) {
                     router.replace("/auth/login");
                 }
                 return;

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Search, Filter, Grid, List } from "lucide-react";
+import { Plus, Search, Grid, List } from "lucide-react";
 import { ExtraModuleCard } from "./ExtraModuleCard";
 import { ExtraModuleForm } from "./ExtraModuleForm";
 import { useUserModules } from "@/hooks/useUserModules";
@@ -23,6 +23,9 @@ import type {
     ExtraModuleType,
 } from "@/types/extra-module.type";
 import { getModuleConfig } from "@/lib/extra-modules-config";
+import { ConfirmDeleteDialog } from "@/components/custom/ConfirmDeleteDialog";
+import { getApiErrorMessage } from "@/lib/api-error";
+import { getItemName } from "@/lib/extra-modules-utils";
 import { toast } from "sonner";
 
 interface ExtraModuleListProps {
@@ -37,7 +40,7 @@ export function ExtraModuleList({ type }: ExtraModuleListProps) {
     const [editingItem, setEditingItem] = useState<ExtraModuleData | null>(
         null
     );
-    const [showDeleteConfirm, setShowDeleteConfirm] = useState<string | null>(
+    const [itemToDelete, setItemToDelete] = useState<ExtraModuleData | null>(
         null
     );
 
@@ -76,7 +79,9 @@ export function ExtraModuleList({ type }: ExtraModuleListProps) {
             setShowForm(false);
             toast.success(`${config.title} created successfully`);
         } catch (error) {
-            toast.error(`Failed to create ${config.title}`);
+            toast.error(
+                getApiErrorMessage(error, `Failed to create ${config.title}`)
+            );
         }
     };
 
@@ -85,20 +90,24 @@ export function ExtraModuleList({ type }: ExtraModuleListProps) {
 
         try {
             await updateModuleItem(type, editingItem._id, data);
+            setShowForm(false);
             setEditingItem(null);
             toast.success(`${config.title} updated successfully`);
         } catch (error) {
-            toast.error(`Failed to update ${config.title}`);
+            toast.error(
+                getApiErrorMessage(error, `Failed to update ${config.title}`)
+            );
         }
     };
 
     const handleDelete = async (id: string) => {
         try {
             await deleteModuleItem(type, id);
-            setShowDeleteConfirm(null);
             toast.success(`${config.title} deleted successfully`);
         } catch (error) {
-            toast.error(`Failed to delete ${config.title}`);
+            toast.error(
+                getApiErrorMessage(error, `Failed to delete ${config.title}`)
+            );
         }
     };
 
@@ -198,6 +207,8 @@ export function ExtraModuleList({ type }: ExtraModuleListProps) {
                                 }
                                 size="icon"
                                 onClick={() => setViewMode("grid")}
+                                aria-label="Grid view"
+                                aria-pressed={viewMode === "grid"}
                             >
                                 <Grid className="h-4 w-4" />
                             </Button>
@@ -207,6 +218,8 @@ export function ExtraModuleList({ type }: ExtraModuleListProps) {
                                 }
                                 size="icon"
                                 onClick={() => setViewMode("list")}
+                                aria-label="List view"
+                                aria-pressed={viewMode === "list"}
                             >
                                 <List className="h-4 w-4" />
                             </Button>
@@ -285,45 +298,21 @@ export function ExtraModuleList({ type }: ExtraModuleListProps) {
                             item={item}
                             type={type}
                             onEdit={(editItem) => handleEdit(editItem)}
-                            onDelete={(id) => setShowDeleteConfirm(id)}
+                            onDelete={setItemToDelete}
                         />
                     ))}
                 </div>
             )}
 
-            {/* Delete Confirmation Modal */}
-            {showDeleteConfirm && (
-                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                    <Card className="w-full max-w-md mx-4">
-                        <CardHeader>
-                            <CardTitle>Confirm Deletion</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-muted-foreground mb-4">
-                                Are you sure you want to delete this item? This
-                                action cannot be undone.
-                            </p>
-                            <div className="flex justify-end gap-2">
-                                <Button
-                                    variant="outline"
-                                    onClick={() => setShowDeleteConfirm(null)}
-                                >
-                                    Cancel
-                                </Button>
-                                <Button
-                                    variant="destructive"
-                                    onClick={() =>
-                                        handleDelete(showDeleteConfirm)
-                                    }
-                                    disabled={loading}
-                                >
-                                    {loading ? "Deleting..." : "Delete"}
-                                </Button>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-            )}
+            <ConfirmDeleteDialog
+                open={Boolean(itemToDelete)}
+                onClose={() => setItemToDelete(null)}
+                onConfirm={async () => {
+                    if (itemToDelete) await handleDelete(itemToDelete._id);
+                }}
+                itemType="item"
+                itemName={itemToDelete ? getItemName(itemToDelete) : undefined}
+            />
         </div>
     );
 }

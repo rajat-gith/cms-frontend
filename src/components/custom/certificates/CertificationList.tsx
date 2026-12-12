@@ -20,6 +20,7 @@ import {
 	Calendar,
 } from "lucide-react";
 import { CertificationCard } from "./CertificationCard";
+import { certificationUtils } from "@/utils/certification.utils";
 import type { Certification } from "@/types/index";
 
 interface CertificationListProps {
@@ -64,8 +65,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 			const expirationDate = cert.expirationDate
 				? new Date(cert.expirationDate)
 				: null;
-			const isExpired =
-				cert.isExpired || (expirationDate && expirationDate < now);
+			const isExpired = certificationUtils.isExpired(cert);
 			const isExpiringSoon =
 				expirationDate &&
 				expirationDate > now &&
@@ -116,19 +116,10 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 
 	const stats = useMemo(() => {
 		const now = new Date();
-		const active = certifications.filter((cert) => {
-			const expirationDate = cert.expirationDate
-				? new Date(cert.expirationDate)
-				: null;
-			return !cert.isExpired && (!expirationDate || expirationDate > now);
-		}).length;
-
-		const expired = certifications.filter((cert) => {
-			const expirationDate = cert.expirationDate
-				? new Date(cert.expirationDate)
-				: null;
-			return cert.isExpired || (expirationDate && expirationDate < now);
-		}).length;
+		const expired = certifications.filter(
+			certificationUtils.isExpired
+		).length;
+		const active = certifications.length - expired;
 
 		const expiringSoon = certifications.filter((cert) => {
 			const expirationDate = cert.expirationDate

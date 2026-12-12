@@ -8,6 +8,8 @@ import ProjectForm from "@/components/custom/projects/ProjectForm";
 import ProjectFiltersComponent from "@/components/custom/projects/ProjectFilters";
 import ProjectList from "@/components/custom/projects/ProjectList";
 import { Button } from "@/components/ui/button";
+import { ConfirmDeleteDialog } from "@/components/custom/ConfirmDeleteDialog";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { toast } from "sonner";
 import { useUserModuleStore } from "@/store/user.store";
 
@@ -16,6 +18,9 @@ const ProjectsPage: React.FC = () => {
 	const projects = modules.projects;
 	const [showForm, setShowForm] = useState(false);
 	const [editingProject, setEditingProject] = useState<Project | null>(null);
+	const [projectToDelete, setProjectToDelete] = useState<Project | null>(
+		null
+	);
 	const [filters, setFilters] = useState<ProjectFilters>({
 		search: "",
 		projectType: "",
@@ -57,8 +62,7 @@ const ProjectsPage: React.FC = () => {
 			setShowForm(false);
 			toast.success("Project created successfully!");
 		} catch (err) {
-			toast.error("Failed to create project");
-			throw err;
+			toast.error(getApiErrorMessage(err, "Failed to create project"));
 		}
 	};
 
@@ -71,19 +75,16 @@ const ProjectsPage: React.FC = () => {
 			setShowForm(false);
 			toast.success("Project updated successfully!");
 		} catch (err) {
-			toast.error("Failed to update project");
-			throw err;
+			toast.error(getApiErrorMessage(err, "Failed to update project"));
 		}
 	};
 
 	const handleDeleteProject = async (id: string) => {
-		if (!confirm("Are you sure you want to delete this project?")) return;
-
 		try {
 			await deleteModuleItem("projects", id);
 			toast.success("Project deleted successfully!");
 		} catch (err) {
-			toast.error("Failed to delete project");
+			toast.error(getApiErrorMessage(err, "Failed to delete project"));
 		}
 	};
 
@@ -177,7 +178,7 @@ const ProjectsPage: React.FC = () => {
 				projects={projects}
 				filters={filters}
 				onEdit={handleEditProject}
-				onDelete={handleDeleteProject}
+				onDelete={setProjectToDelete}
 				loading={loading}
 			/>
 
@@ -190,6 +191,18 @@ const ProjectsPage: React.FC = () => {
 					isLoading={loading}
 				/>
 			)}
+
+			<ConfirmDeleteDialog
+				open={Boolean(projectToDelete)}
+				onClose={() => setProjectToDelete(null)}
+				onConfirm={async () => {
+					if (projectToDelete) {
+						await handleDeleteProject(projectToDelete.id);
+					}
+				}}
+				itemType="project"
+				itemName={projectToDelete?.title}
+			/>
 		</div>
 	);
 };

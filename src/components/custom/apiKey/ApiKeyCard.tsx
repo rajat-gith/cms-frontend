@@ -135,6 +135,9 @@ export function ApiKeyCard({
                                     size="sm"
                                     className="flex-1 sm:flex-none"
                                     onClick={onToggleSecret}
+                                    aria-label={
+                                        showSecret ? "Hide secret" : "Show secret"
+                                    }
                                 >
                                     {showSecret ? (
                                         <EyeOff className="w-4 h-4" />

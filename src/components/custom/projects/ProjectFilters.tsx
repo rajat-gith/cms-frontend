@@ -82,6 +82,7 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
             size={20}
           />
           <Input type="text"
+            aria-label="Search projects"
             placeholder="Search projects..."
             value={filters.search}
             onChange={(e) => handleSearchChange(e.target.value)}
@@ -117,10 +118,11 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
         <div className="border-t pt-4 space-y-4">
           {/* Project Type Filter */}
           <div>
-            <Label className="mb-2">
+            <Label htmlFor="filter-project-type" className="mb-2">
               Project Type
             </Label>
             <select
+              id="filter-project-type"
               value={filters.projectType}
               onChange={(e) => handleProjectTypeChange(e.target.value)}
               className="border-input h-9 w-full md:w-48 rounded-md border bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
@@ -133,11 +135,12 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
 
           {/* Technology Filter */}
           <div>
-            <Label className="mb-2">
+            <Label htmlFor="filter-technology" className="mb-2">
               Technologies
             </Label>
             <div className="flex gap-2 mb-2">
               <select
+                id="filter-technology"
                 value={selectedTech}
                 onChange={(e) => setSelectedTech(e.target.value)}
                 className="border-input h-9 flex-1 md:flex-none md:w-48 rounded-md border bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
@@ -165,6 +168,7 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
                     {tech}
                     <button
                       onClick={() => handleTechnologyRemove(tech)}
+                      aria-label={`Remove technology ${tech}`}
                       className="hover:bg-accent rounded-full p-0.5"
                     >
                       <X size={12} />
@@ -177,16 +181,17 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
 
           {/* Date Range Filter */}
           <div>
-            <Label className="mb-2">
+            <p className="mb-2 flex items-center text-sm font-medium leading-none">
               <Calendar size={16} className="inline mr-1" />
               Date Range
-            </Label>
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-xs text-muted-foreground mb-1">
+                <Label htmlFor="filter-start-date" className="text-xs text-muted-foreground mb-1">
                   Start Date
                 </Label>
                 <Input
+                  id="filter-start-date"
                   type="date"
                   value={
                     filters.dateRange.start?.toISOString().split("T")[0] || ""
@@ -197,10 +202,11 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
                   />
               </div>
               <div>
-                <Label className="text-xs text-muted-foreground mb-1">
+                <Label htmlFor="filter-end-date" className="text-xs text-muted-foreground mb-1">
                   End Date
                 </Label>
                 <Input
+                  id="filter-end-date"
                   type="date"
                   value={
                     filters.dateRange.end?.toISOString().split("T")[0] || ""
@@ -222,6 +228,7 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
                 Search: "{filters.search}"
                 <button
                   onClick={() => handleSearchChange("")}
+                  aria-label="Clear search filter"
                   className="hover:bg-accent rounded-full p-0.5"
                 >
                   <X size={12} />
@@ -233,18 +240,35 @@ const ProjectFiltersComponent: React.FC<ProjectFiltersProps> = ({
                 Type: {filters.projectType}
                 <button
                   onClick={() => handleProjectTypeChange("")}
+                  aria-label="Clear project type filter"
                   className="hover:bg-accent rounded-full p-0.5"
                 >
                   <X size={12} />
                 </button>
               </span>
             )}
+            {filters.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="inline-flex items-center gap-1 px-2 py-1 bg-secondary text-secondary-foreground rounded text-sm"
+              >
+                Technology: {tech}
+                <button
+                  onClick={() => handleTechnologyRemove(tech)}
+                  aria-label={`Clear technology filter ${tech}`}
+                  className="hover:bg-accent rounded-full p-0.5"
+                >
+                  <X size={12} />
+                </button>
+              </span>
+            ))}
             {(filters.dateRange.start || filters.dateRange.end) && (
               <span className="inline-flex items-center gap-1 px-2 py-1 bg-secondary text-secondary-foreground rounded text-sm">
                 Date: {filters.dateRange.start?.toLocaleDateString()} -{" "}
                 {filters.dateRange.end?.toLocaleDateString() || "Present"}
                 <button
                   onClick={() => onFiltersChange({ ...filters, dateRange: {} })}
+                  aria-label="Clear date filter"
                   className="hover:bg-accent rounded-full p-0.5"
                 >
                   <X size={12} />

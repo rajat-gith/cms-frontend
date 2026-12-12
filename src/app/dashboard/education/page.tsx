@@ -9,6 +9,8 @@ import { GraduationCap, Plus } from "lucide-react";
 import { EducationForm } from "@/components/custom/education/EducationForm";
 import { EducationCard } from "@/components/custom/education/EducationCard";
 import { toast } from "sonner";
+import { ConfirmDeleteDialog } from "@/components/custom/ConfirmDeleteDialog";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { Education } from "@/types";
 
 export default function EducationPage() {
@@ -22,6 +24,8 @@ export default function EducationPage() {
 	} = useUserModules();
 	const [isAddingNew, setIsAddingNew] = useState(false);
 	const [editingId, setEditingId] = useState<string | null>(null);
+	const [educationToDelete, setEducationToDelete] =
+		useState<Education | null>(null);
 
 	useEffect(() => {
 		fetchModule("education");
@@ -33,11 +37,9 @@ export default function EducationPage() {
 		try {
 			await createModuleItem("education", data);
 			setIsAddingNew(false);
-			// Refresh the data after creating
-			await fetchModule("education");
 			toast.success("Education added successfully");
 		} catch (error) {
-			toast.error("Failed to add education");
+			toast.error(getApiErrorMessage(error, "Failed to add education"));
 		}
 	};
 
@@ -46,22 +48,22 @@ export default function EducationPage() {
 		try {
 			await updateModuleItem("education", editingId, data);
 			setEditingId(null);
-			// Refresh the data after updating
-			await fetchModule("education");
 			toast.success("Education updated successfully");
 		} catch (error) {
-			toast.error("Failed to update education");
+			toast.error(
+				getApiErrorMessage(error, "Failed to update education")
+			);
 		}
 	};
 
 	const handleDelete = async (id: string) => {
 		try {
 			await deleteModuleItem("education", id);
-			// Refresh the data after deleting
-			await fetchModule("education");
 			toast.success("Education deleted successfully");
 		} catch (error) {
-			toast.error("Failed to delete education");
+			toast.error(
+				getApiErrorMessage(error, "Failed to delete education")
+			);
 		}
 	};
 
@@ -148,11 +150,23 @@ export default function EducationPage() {
 									setEditingId(education._id);
 									setIsAddingNew(false); // Fixed: should be false when editing
 								}}
-								onDelete={() => handleDelete(education._id)}
+								onDelete={() => setEducationToDelete(education)}
 							/>
 						))
 				)}
 			</div>
+
+			<ConfirmDeleteDialog
+				open={Boolean(educationToDelete)}
+				onClose={() => setEducationToDelete(null)}
+				onConfirm={async () => {
+					if (educationToDelete) {
+						await handleDelete(educationToDelete._id);
+					}
+				}}
+				itemType="education"
+				itemName={educationToDelete?.courseName}
+			/>
 		</div>
 	);
 }

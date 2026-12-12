@@ -332,7 +332,8 @@ export interface Project {
     achievements: string[];
     duration: {
         startDate: Date;
-        endDate?: Date;
+        // null tells the API to clear the stored end date
+        endDate?: Date | null;
         isOngoing: boolean;
     };
     createdAt: Date;

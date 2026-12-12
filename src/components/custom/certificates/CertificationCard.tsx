@@ -16,10 +16,12 @@ import {
 	Award,
 	Building2,
 	AlertTriangle,
+	CheckCircle2,
 	Edit,
 	Trash2,
 } from "lucide-react";
 import { format, isValid } from "date-fns";
+import { certificationUtils } from "@/utils/certification.utils";
 import type { CertificationCardProps } from "@/types/index";
 
 export const CertificationCard: React.FC<CertificationCardProps> = ({
@@ -27,10 +29,7 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 	onEdit,
 	onDelete,
 }) => {
-	const isExpired =
-		certification.isExpired ||
-		(certification.expirationDate &&
-			new Date(certification.expirationDate) < new Date());
+	const isExpired = certificationUtils.isExpired(certification);
 
 	const formatDate = (dateString?: string | null) => {
 		if (!dateString) return "N/A";
@@ -79,6 +78,7 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 							<Button
 								variant="ghost"
 								size="sm"
+								aria-label={`Actions for ${certification.name}`}
 								className="h-8 w-8 p-0"
 							>
 								<MoreVertical className="h-4 w-4" />
@@ -127,13 +127,21 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 							)}
 						</div>
 
-						{isExpired && (
+						{isExpired ? (
 							<Badge
 								variant="destructive"
 								className="flex items-center text-xs"
 							>
 								<AlertTriangle className="h-3 w-3 mr-1" />
 								Expired
+							</Badge>
+						) : (
+							<Badge
+								variant="outline"
+								className="flex items-center text-xs text-green-700 border-green-300 bg-green-50"
+							>
+								<CheckCircle2 className="h-3 w-3 mr-1" />
+								Active
 							</Badge>
 						)}
 					</div>

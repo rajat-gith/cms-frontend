@@ -8,7 +8,7 @@ interface ProjectListProps {
 	projects: Project[];
 	filters: ProjectFilters;
 	onEdit: (project: Project) => void;
-	onDelete: (id: string) => void;
+	onDelete: (project: Project) => void;
 	loading?: boolean;
 }
 
@@ -93,6 +93,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
 	};
 
 	const filteredProjects = filterProjects(projects, filters);
+	const hiddenCount = projects.length - filteredProjects.length;
 
 	if (loading) {
 		return (
@@ -171,12 +172,13 @@ const ProjectList: React.FC<ProjectListProps> = ({
 			<div className="mb-6 flex justify-between items-center">
 				<p className="text-sm text-muted-foreground">
 					Showing {filteredProjects.length} of {projects.length}{" "}
-					projects
+					{projects.length === 1 ? "project" : "projects"}
 				</p>
-				{filteredProjects.length !== projects.length && (
+				{hiddenCount > 0 && (
 					<p className="text-sm text-muted-foreground">
-						{projects.length - filteredProjects.length} projects
-						filtered out
+						{hiddenCount}{" "}
+						{hiddenCount === 1 ? "project" : "projects"} filtered
+						out
 					</p>
 				)}
 			</div>

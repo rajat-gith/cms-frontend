@@ -36,7 +36,7 @@ export function PublicUrlsList({
                     Available Public URLs
                 </CardTitle>
                 <CardDescription>
-                    Click on any URL to copy it or view usage examples
+                    Click an endpoint to use it in the examples, or copy its URL
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -45,7 +45,7 @@ export function PublicUrlsList({
                         <div
                             key={url.entity}
                             className="p-4 border rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
-                            onClick={() => onSelect(url.endpoint)}
+                            onClick={() => onSelect(getFullUrl(url.endpoint))}
                         >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div className="flex-1 min-w-0">
@@ -56,7 +56,7 @@ export function PublicUrlsList({
                                         {url.description}
                                     </p>
                                     <code className="block sm:inline text-xs bg-muted px-2 py-1 rounded break-all">
-                                        {url.endpoint}
+                                        {getFullUrl(url.endpoint)}
                                     </code>
                                     <p className="text-xs text-muted-foreground mt-1">
                                         Requires: X-API-Key & X-API-Secret
@@ -71,6 +71,7 @@ export function PublicUrlsList({
                                             e.stopPropagation();
                                             onCopy(getFullUrl(url.endpoint));
                                         }}
+                                        aria-label={`Copy ${url.entity} URL`}
                                     >
                                         <Copy className="h-4 w-4" />
                                     </Button>

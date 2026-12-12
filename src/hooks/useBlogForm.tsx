@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useUserModules } from "./useUserModules";
+import { getApiErrorMessage } from "@/lib/api-error";
 import type { Blog } from "@/types";
 
 export function useBlogForm() {
@@ -18,13 +19,13 @@ export function useBlogForm() {
 	};
 
 	const handleDelete = async (id: string) => {
-		if (window.confirm("Are you sure you want to delete this blog post?")) {
-			try {
-				await deleteModuleItem("blogs", id);
-				toast.success("Blog post deleted successfully!");
-			} catch (error) {
-				toast.error("Failed to delete blog post");
-			}
+		try {
+			await deleteModuleItem("blogs", id);
+			toast.success("Blog post deleted successfully!");
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "Failed to delete blog post")
+			);
 		}
 	};
 

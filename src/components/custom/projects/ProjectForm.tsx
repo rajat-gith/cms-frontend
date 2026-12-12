@@ -13,6 +13,13 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Project, ProjectFormData, TeamMember } from "@/types/index";
+import { DATE_ORDER_MESSAGE, isEndBeforeStart } from "@/utils/validations";
+
+// "YYYY-MM-DD" for a date input, "" when there is no (valid) date
+const toDateInputValue = (date?: Date | null): string =>
+	date && !Number.isNaN(date.getTime())
+		? date.toISOString().split("T")[0]
+		: "";
 
 interface ProjectFormProps {
 	project?: Project;
@@ -57,7 +64,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 				description: project.description || "",
 				technologies: project.technologies,
 				role: project.role || "",
-				teamSize: project.teamSize || 1,
+				teamSize:
+					project.projectType === "individual"
+						? 1
+						: project.teamSize || 1,
 				projectType: project.projectType,
 				teamMembers: project.teamMembers,
 				otherLinks: project.otherLinks || "",
@@ -80,18 +90,30 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 						: [],
 				duration: {
 					startDate: new Date(project.duration.startDate),
-					endDate: project.duration.endDate
-						? new Date(project.duration.endDate)
-						: undefined,
+					endDate:
+						project.duration.endDate && !project.duration.isOngoing
+							? new Date(project.duration.endDate)
+							: undefined,
 					isOngoing: project.duration.isOngoing,
 				},
 			});
 		}
 	}, [project]);
 
+	const startDateValue = toDateInputValue(formData.duration.startDate);
+	const endDateValue = toDateInputValue(formData.duration.endDate);
+	const hasDateError = isEndBeforeStart(startDateValue, endDateValue);
+
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		await onSubmit(formData);
+		if (hasDateError) return;
+		await onSubmit({
+			...formData,
+			duration: {
+				...formData.duration,
+				endDate: formData.duration.endDate ?? null,
+			},
+		});
 	};
 
 	const addTechnology = () => {
@@ -180,10 +202,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					{/* Basic Information */}
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div>
-							<Label className="mb-2">
+							<Label htmlFor="project-title" className="mb-2">
 								Title *
 							</Label>
 							<Input
+								id="project-title"
 								type="text"
 								required
 								value={formData.title}
@@ -196,10 +219,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 							/>
 						</div>
 						<div>
-							<Label className="mb-2">
+							<Label htmlFor="project-role" className="mb-2">
 								Role
 							</Label>
 							<Input
+								id="project-role"
 								type="text"
 								value={formData.role}
 								onChange={(e) =>
@@ -213,10 +237,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					</div>
 
 					<div>
-						<Label className="mb-2">
+						<Label htmlFor="project-description" className="mb-2">
 							Description
 						</Label>
 						<Textarea
+							id="project-description"
 							rows={4}
 							value={formData.description}
 							onChange={(e) =>
@@ -231,31 +256,40 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					{/* Project Type and Team Size */}
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div>
-							<Label className="mb-2">
+							<Label htmlFor="project-type" className="mb-2">
 								Project Type
 							</Label>
 							<select
+								id="project-type"
 								value={formData.projectType}
-								onChange={(e) =>
+								onChange={(e) => {
+									const projectType = e.target.value as
+										| "individual"
+										| "group";
 									setFormData({
 										...formData,
-										projectType: e.target.value as
-											| "individual"
-											| "group",
-									})
-								}
+										projectType,
+										teamSize:
+											projectType === "individual"
+												? 1
+												: formData.teamSize,
+									});
+								}}
+								className="border-input h-9 w-full rounded-md border bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
 							>
 								<option value="individual">Individual</option>
 								<option value="group">Group</option>
 							</select>
 						</div>
 						<div>
-							<Label className="mb-2">
+							<Label htmlFor="project-team-size" className="mb-2">
 								Team Size
 							</Label>
 							<Input
+								id="project-team-size"
 								type="number"
 								min="1"
+								disabled={formData.projectType === "individual"}
 								value={formData.teamSize || ""}
 								onChange={(e) => {
 									const value = e.target.value;
@@ -273,11 +307,12 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 
 					{/* Technologies */}
 					<div>
-						<Label className="mb-2">
+						<Label htmlFor="project-technology" className="mb-2">
 							Technologies
 						</Label>
 						<div className="flex gap-2 mb-2">
 							<Input
+								id="project-technology"
 								type="text"
 								value={newTechnology}
 								onChange={(e) =>
@@ -289,7 +324,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 									(e.preventDefault(), addTechnology())
 								}
 							/>
-							<Button type="button" onClick={addTechnology} variant="outline" size="sm">
+							<Button type="button" onClick={addTechnology} variant="outline" size="sm" aria-label="Add technology">
 								<Plus className="h-4 w-4" />
 							</Button>
 						</div>
@@ -303,6 +338,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 									<button
 										type="button"
 										onClick={() => removeTechnology(tech)}
+										aria-label={`Remove ${tech}`}
 										className="hover:bg-accent rounded-full p-0.5"
 									>
 										<X size={12} />
@@ -315,10 +351,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					{/* Links */}
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div>
-							<Label className="mb-2">
+							<Label htmlFor="project-repository" className="mb-2">
 								Repository Link
 							</Label>
 							<Input
+								id="project-repository"
 								type="url"
 								value={formData.repositoryLink}
 								onChange={(e) =>
@@ -330,10 +367,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 							/>
 						</div>
 						<div>
-							<Label className="mb-2">
+							<Label htmlFor="project-demo" className="mb-2">
 								Live Demo Link
 							</Label>
 							<Input
+								id="project-demo"
 								type="url"
 								value={formData.liveDemoLink}
 								onChange={(e) =>
@@ -347,10 +385,11 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					</div>
 
 					<div>
-						<Label className="mb-2">
+						<Label htmlFor="project-other-links" className="mb-2">
 							Other Links
 						</Label>
 						<Input
+							id="project-other-links"
 							type="text"
 							value={formData.otherLinks}
 							onChange={(e) =>
@@ -364,20 +403,19 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 
 					{/* Duration */}
 					<div>
-						<Label className="mb-2">
+						<p className="mb-2 text-sm font-medium leading-none">
 							Duration
-						</Label>
+						</p>
 						<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 							<div>
-								<Label className="text-xs text-muted-foreground mb-1">
+								<Label htmlFor="project-start-date" className="text-xs text-muted-foreground mb-1">
 									Start Date
 								</Label>
 								<Input
+									id="project-start-date"
 									type="date"
 									required
-									value={formData.duration.startDate
-										.toISOString()
-										.split("T")[0]}
+									value={startDateValue}
 									onChange={(e) =>
 										setFormData({
 											...formData,
@@ -392,16 +430,19 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 								/>
 							</div>
 							<div>
-								<Label className="text-xs text-muted-foreground mb-1">
+								<Label htmlFor="project-end-date" className="text-xs text-muted-foreground mb-1">
 									End Date
 								</Label>
 								<Input
+									id="project-end-date"
 									type="date"
 									disabled={formData.duration.isOngoing}
-									value={
-										formData.duration.endDate
-											?.toISOString()
-											.split("T")[0] || ""
+									value={endDateValue}
+									aria-invalid={hasDateError}
+									aria-describedby={
+										hasDateError
+											? "project-date-error"
+											: undefined
 									}
 									onChange={(e) =>
 										setFormData({
@@ -427,6 +468,10 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 												duration: {
 													...formData.duration,
 													isOngoing: e.target.checked,
+													endDate: e.target.checked
+														? undefined
+														: formData.duration
+																.endDate,
 												},
 											})
 										}
@@ -436,15 +481,25 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 								</label>
 							</div>
 						</div>
+						{hasDateError && (
+							<p
+								id="project-date-error"
+								role="alert"
+								className="mt-2 text-sm text-red-600"
+							>
+								{DATE_ORDER_MESSAGE}
+							</p>
+						)}
 					</div>
 
 					{/* Achievements */}
 					<div>
-						<Label className="mb-2">
+						<Label htmlFor="project-achievement" className="mb-2">
 							Achievements
 						</Label>
 						<div className="flex gap-2 mb-2">
 							<Input
+								id="project-achievement"
 								type="text"
 								value={newAchievement}
 								onChange={(e) =>
@@ -456,7 +511,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 									(e.preventDefault(), addAchievement())
 								}
 							/>
-							<Button type="button" onClick={addAchievement} variant="outline" size="sm">
+							<Button type="button" onClick={addAchievement} variant="outline" size="sm" aria-label="Add achievement">
 								<Plus className="h-4 w-4" />
 							</Button>
 						</div>
@@ -475,6 +530,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											onClick={() =>
 												removeAchievement(index)
 											}
+											aria-label={`Remove achievement ${index + 1}`}
 											className="p-1 hover:bg-accent rounded"
 										>
 											<Trash2 size={16} />
@@ -489,9 +545,9 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 					{formData.projectType === "group" && (
 						<div>
 							<div className="flex justify-between items-center mb-4">
-								<Label>
+								<p className="text-sm font-medium leading-none">
 									Team Members
-								</Label>
+								</p>
 								<Button type="button" onClick={addTeamMember} variant="outline" size="sm">
 									Add Member
 								</Button>
@@ -511,6 +567,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 												onClick={() =>
 													removeTeamMember(index)
 												}
+												aria-label={`Remove team member ${index + 1}`}
 												className="p-1 hover:bg-red-100 rounded text-red-600"
 											>
 												<Trash2 size={16} />
@@ -520,6 +577,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											<Input
 												type="text"
 												placeholder="Name"
+												aria-label={`Team member ${index + 1} name`}
 												value={member.name}
 												onChange={(e) =>
 													updateTeamMember(
@@ -532,6 +590,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											<Input
 												type="url"
 												placeholder="LinkedIn URL"
+												aria-label={`Team member ${index + 1} LinkedIn URL`}
 												value={member.linkedinURL || ""}
 												onChange={(e) =>
 													updateTeamMember(
@@ -544,6 +603,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 											<Input
 												type="url"
 												placeholder="Twitter URL"
+												aria-label={`Team member ${index + 1} Twitter URL`}
 												value={member.twitterURL || ""}
 												onChange={(e) =>
 													updateTeamMember(

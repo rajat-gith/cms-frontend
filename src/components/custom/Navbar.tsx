@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { CircleUserRound, ChevronDown, UserCircle } from "lucide-react";
 import { useUserStore } from "@/store/user.store";
 import {
@@ -11,21 +13,23 @@ import {
 
 } from "@/components/ui/dropdown-menu";
 import Cookies from "js-cookie";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Navbar() {
     const { userProfile, clearUserProfile, isAuthenticated } = useUserStore();
     const router = useRouter();
+    const pathname = usePathname();
+
+    // Cookies can't be read while rendering on the server
+    const [hasToken, setHasToken] = useState(false);
+    useEffect(() => {
+        setHasToken(Boolean(Cookies.get("token")));
+    }, [pathname, isAuthenticated]);
 
     const handleLogout = () => {
         Cookies.remove("token");
         clearUserProfile();
         router.replace("/auth/login");
-    };
-
-    const handleLogoClick = () => {
-        const token = Cookies.get("token");
-        router.replace(token ? "/dashboard" : "/");
     };
 
     return (
@@ -34,9 +38,10 @@ export default function Navbar() {
             style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
             <div className="h-16 px-4 sm:px-6 flex items-center justify-between">
-                <div
-                    className="flex items-center gap-3 cursor-pointer"
-                    onClick={handleLogoClick}
+                <Link
+                    href={hasToken ? "/dashboard" : "/"}
+                    aria-label={hasToken ? "Go to dashboard" : "Go to home page"}
+                    className="flex items-center gap-3"
                 >
                     <Image
                         src="https://res.cloudinary.com/diuhlq1a4/image/upload/fl_preserve_transparency/v1748511099/cms_brysf0.jpg"
@@ -45,7 +50,7 @@ export default function Navbar() {
                         height={40}
                         priority
                     />
-                </div>
+                </Link>
 
                 {isAuthenticated && userProfile && (
                     <DropdownMenu>

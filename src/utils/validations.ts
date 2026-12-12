@@ -5,6 +5,27 @@ const passwordSchema = z
 	.string()
 	.min(6, "Password must be at least 6 characters.");
 
+/**
+ * True when both dates are set and `end` is earlier. Takes "YYYY-MM" or
+ * "YYYY-MM-DD" strings (both in the same format), as date inputs give them.
+ */
+export const isEndBeforeStart = (
+	start?: string | null,
+	end?: string | null
+): boolean => Boolean(start && end && end < start);
+
+export const DATE_ORDER_MESSAGE = "End date can't be before the start date";
+
+/** Same rule as the API: optional +, separators, and 7-15 digits. */
+export const isValidPhone = (value: string): boolean => {
+	const digitCount = value.replace(/\D/g, "").length;
+	return (
+		/^\+?[\d\s().-]+$/.test(value.trim()) &&
+		digitCount >= 7 &&
+		digitCount <= 15
+	);
+};
+
 export const signupSchema = z.object({
 	email: emailSchema,
 	password: passwordSchema,

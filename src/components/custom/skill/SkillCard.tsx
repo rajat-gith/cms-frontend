@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { MoreHorizontal, Edit, Trash2, Tag } from "lucide-react";
 import { toast } from "sonner";
 import { useUserModules } from "@/hooks/useUserModules";
+import { getApiErrorMessage } from "@/lib/api-error";
 import type { Skill } from "@/types/index";
 
 interface SkillCardProps {
@@ -41,7 +42,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 			toast.success("Skill deleted successfully");
 			setShowDeleteDialog(false);
 		} catch (error) {
-			toast.error("Failed to delete skill");
+			toast.error(getApiErrorMessage(error, "Failed to delete skill"));
 		}
 	};
 
@@ -129,7 +130,8 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 							<DropdownMenuTrigger asChild>
 								<Button
 									variant="ghost"
-									className="h-8 w-8 p-0 cursor-pointer opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
+									aria-label={`Actions for ${skill.name}`}
+									className="h-8 w-8 p-0 cursor-pointer"
 								>
 									<MoreHorizontal className="h-4 w-4" />
 								</Button>

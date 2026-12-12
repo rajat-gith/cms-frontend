@@ -27,6 +27,8 @@ import {
     awardCategories,
 } from "@/lib/extra-modules-config";
 
+import { DATE_ORDER_MESSAGE, isEndBeforeStart } from "@/utils/validations";
+
 interface ExtraModuleFormProps {
     type: ExtraModuleType;
     item?: ExtraModuleData;
@@ -43,6 +45,7 @@ export function ExtraModuleForm({
     loading,
 }: ExtraModuleFormProps) {
     const [formData, setFormData] = useState<Record<string, any>>({});
+    const [errors, setErrors] = useState<Record<string, string>>({});
     const config = getModuleConfig(type);
 
     useEffect(() => {
@@ -68,6 +71,7 @@ export function ExtraModuleForm({
     }, [item, config.fields]);
 
     const handleInputChange = (fieldName: string, value: any) => {
+        setErrors({});
         if (fieldName.includes(".")) {
             const [parent, child] = fieldName.split(".");
             setFormData((prev) => ({
@@ -75,6 +79,8 @@ export function ExtraModuleForm({
                 [parent]: {
                     ...prev[parent],
                     [child]: value,
+                    // Something still ongoing has no end date
+                    ...(child === "isOngoing" && value ? { endDate: "" } : {}),
                 },
             }));
         } else {
@@ -84,6 +90,52 @@ export function ExtraModuleForm({
             }));
         }
     };
+
+    // Stored dates can carry a time, which date inputs don't accept
+    const getDateValue = (fieldName: string): string =>
+        String(getFieldValue(fieldName)).slice(0, 10);
+
+    const validate = () => {
+        const newErrors: Record<string, string> = {};
+        config.fields.forEach((field) => {
+            if (
+                "required" in field &&
+                field.required &&
+                !String(getFieldValue(field.name)).trim()
+            ) {
+                newErrors[field.name] = `${field.label} is required`;
+            }
+        });
+        if (
+            isEndBeforeStart(
+                getDateValue("period.startDate"),
+                getDateValue("period.endDate")
+            )
+        ) {
+            newErrors["period.endDate"] = DATE_ORDER_MESSAGE;
+        }
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const renderError = (fieldName: string) =>
+        errors[fieldName] && (
+            <p
+                id={`${fieldName}-error`}
+                role="alert"
+                className="text-sm text-red-600"
+            >
+                {errors[fieldName]}
+            </p>
+        );
+
+    const errorProps = (fieldName: string) =>
+        errors[fieldName]
+            ? {
+                  "aria-invalid": true,
+                  "aria-describedby": `${fieldName}-error`,
+              }
+            : {};
 
     const getFieldValue = (fieldName: string) => {
         if (fieldName.includes(".")) {
@@ -96,35 +148,27 @@ export function ExtraModuleForm({
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Clean up form data - remove empty strings and null values
-        const cleanedData = Object.keys(formData).reduce((acc, key) => {
-            const value = formData[key];
-            if (value !== "" && value !== null && value !== undefined) {
-                if (typeof value === "object" && !Array.isArray(value)) {
-                    const cleanedObj = Object.keys(value).reduce(
-                        (objAcc, objKey) => {
-                            if (
-                                value[objKey] !== "" &&
-                                value[objKey] !== null &&
-                                value[objKey] !== undefined
-                            ) {
-                                objAcc[objKey] = value[objKey];
-                            }
-                            return objAcc;
-                        },
-                        {} as any
-                    );
-                    if (Object.keys(cleanedObj).length > 0) {
-                        acc[key] = cleanedObj;
-                    }
-                } else {
-                    acc[key] = value;
-                }
-            }
-            return acc;
-        }, {} as any);
+        if (!validate()) return;
 
-        await onSubmit(cleanedData);
+        // Send only the fields on this form. When editing, an emptied field is
+        // sent as null so the API clears it; when creating, it's left out.
+        const payload: Record<string, any> = {};
+        config.fields.forEach(({ name }) => {
+            const [parent, child] = name.split(".");
+            const value = child ? formData[parent]?.[child] : formData[parent];
+            const isEmpty =
+                value === "" || value === null || value === undefined;
+            if (isEmpty && !item) return;
+
+            const cleanValue = isEmpty ? null : value;
+            if (child) {
+                payload[parent] = { ...payload[parent], [child]: cleanValue };
+            } else {
+                payload[parent] = cleanValue;
+            }
+        });
+
+        await onSubmit(payload as Partial<ExtraModuleData>);
     };
 
     const renderField = (field: any) => {
@@ -149,7 +193,9 @@ export function ExtraModuleForm({
                                 handleInputChange(field.name, e.target.value)
                             }
                             required={field.required}
+                            {...errorProps(field.name)}
                         />
+                        {renderError(field.name)}
                     </div>
                 );
 
@@ -165,12 +211,18 @@ export function ExtraModuleForm({
                         <Input
                             id={field.name}
                             type="date"
-                            value={fieldValue}
+                            value={getDateValue(field.name)}
                             onChange={(e) =>
                                 handleInputChange(field.name, e.target.value)
                             }
                             required={field.required}
+                            disabled={
+                                field.name === "period.endDate" &&
+                                Boolean(formData.period?.isOngoing)
+                            }
+                            {...errorProps(field.name)}
                         />
+                        {renderError(field.name)}
                     </div>
                 );
 
@@ -239,7 +291,10 @@ export function ExtraModuleForm({
                                 handleInputChange(field.name, value)
                             }
                         >
-                            <SelectTrigger>
+                            <SelectTrigger
+                                id={field.name}
+                                {...errorProps(field.name)}
+                            >
                                 <SelectValue
                                     placeholder={`Select ${field.label.toLowerCase()}`}
                                 />
@@ -252,6 +307,7 @@ export function ExtraModuleForm({
                                 ))}
                             </SelectContent>
                         </Select>
+                        {renderError(field.name)}
                     </div>
                 );
 
@@ -266,7 +322,12 @@ export function ExtraModuleForm({
                 <CardTitle>
                     {item ? `Edit ${config.title}` : `Add New ${config.title}`}
                 </CardTitle>
-                <Button variant="ghost" size="icon" onClick={onCancel}>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onCancel}
+                    aria-label="Close form"
+                >
                     <X className="h-4 w-4" />
                 </Button>
             </CardHeader>

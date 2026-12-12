@@ -1,6 +1,7 @@
 // hooks/useCertifications.ts
 import { useState, useEffect, useCallback } from "react";
 import { useUserModules } from "@/hooks/useUserModules";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { toast } from "sonner";
 import type {
 	Certification,
@@ -87,22 +88,18 @@ export const useCertifications = () => {
 
 				setIsModalOpen(false);
 				setSelectedCertification(undefined);
-				await loadCertifications();
 			} catch (error) {
 				toast.error(
-					selectedCertification
-						? "Failed to update certification"
-						: "Failed to add certification"
+					getApiErrorMessage(
+						error,
+						selectedCertification
+							? "Failed to update certification"
+							: "Failed to add certification"
+					)
 				);
-				throw error;
 			}
 		},
-		[
-			selectedCertification,
-			updateModuleItem,
-			createModuleItem,
-			loadCertifications,
-		]
+		[selectedCertification, updateModuleItem, createModuleItem]
 	);
 
 	const confirmDelete = useCallback(async () => {
@@ -113,11 +110,12 @@ export const useCertifications = () => {
 			toast.success("Certification deleted successfully");
 			setIsDeleteDialogOpen(false);
 			setCertificationToDelete(null);
-			await loadCertifications();
 		} catch (error) {
-			toast.error("Failed to delete certification");
+			toast.error(
+				getApiErrorMessage(error, "Failed to delete certification")
+			);
 		}
-	}, [certificationToDelete, deleteModuleItem, loadCertifications]);
+	}, [certificationToDelete, deleteModuleItem]);
 
 	const closeModal = useCallback(() => {
 		setIsModalOpen(false);

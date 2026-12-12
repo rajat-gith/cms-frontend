@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Sidebar from "@/components/ui/sidebar";
 import { ChevronRight, ChevronLeft, Menu, X } from "lucide-react";
@@ -14,9 +14,13 @@ export default function DashboardLayout({
 	const [isMobileOpen, setIsMobileOpen] = useState(false);
 	const pathname = usePathname();
 
-	// Close the mobile drawer any time the route changes
+	const mainRef = useRef<HTMLElement>(null);
+
+	// On every route change, close the mobile drawer and start at the top.
+	// <main> is what scrolls here, not the window, so Next doesn't reset it.
 	useEffect(() => {
 		setIsMobileOpen(false);
+		mainRef.current?.scrollTo(0, 0);
 	}, [pathname]);
 
 	return (
@@ -79,7 +83,7 @@ export default function DashboardLayout({
 					</button>
 				</div>
 
-				<main className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden p-4 md:p-6 bg-background">
+				<main ref={mainRef} className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden p-4 md:p-6 bg-background">
 					{children}
 				</main>
 			</div>

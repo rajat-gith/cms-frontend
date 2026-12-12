@@ -1,5 +1,6 @@
 import {
     Home,
+    KeyRound,
     Code,
     GraduationCap,
     BookOpen,
@@ -31,6 +32,11 @@ export const SIDEBAR_MENU_ITEMS = [
     {
         label: "Getting Started",
         icon: Home,
+        href: "/dashboard",
+    },
+    {
+        label: "API Keys",
+        icon: KeyRound,
         href: "/dashboard/generateApiKey",
     },
     {

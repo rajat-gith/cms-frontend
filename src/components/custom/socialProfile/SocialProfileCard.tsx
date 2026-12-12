@@ -53,16 +53,17 @@ export function SocialProfileCard({
     );
 
     return (
-        <Card className="w-full hover:shadow-lg transition-shadow">
+        <Card className="w-full min-w-0 hover:shadow-lg transition-shadow">
             <CardHeader className="pb-3">
-                {/* Stack title row and action row on mobile, single row on larger screens */}
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                {/* Wraps when the card itself is narrow, whatever the screen size,
+                    so the buttons can never spill over the next card */}
+                <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                     <CardTitle className="flex items-center gap-2 text-lg min-w-0">
                         <User className="h-5 w-5 flex-shrink-0" />
                         <span className="truncate">Social Profile</span>
                     </CardTitle>
 
-                    <div className="flex items-center justify-between gap-2 sm:justify-end">
+                    <div className="flex items-center gap-2">
                         <Badge
                             variant={profile.isPublic ? "default" : "secondary"}
                             className="flex items-center whitespace-nowrap flex-shrink-0"
@@ -80,6 +81,7 @@ export function SocialProfileCard({
                                 variant="outline"
                                 size="sm"
                                 onClick={() => onEdit(profile)}
+                                aria-label="Edit social profile"
                                 className="h-8 w-8 p-0"
                             >
                                 <Edit className="h-4 w-4" />
@@ -88,6 +90,7 @@ export function SocialProfileCard({
                                 variant="outline"
                                 size="sm"
                                 onClick={() => onDelete(profile._id)}
+                                aria-label="Delete social profile"
                                 className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
                             >
                                 <Trash2 className="h-4 w-4" />
@@ -103,8 +106,8 @@ export function SocialProfileCard({
                         Active Platforms: {activeSocials.length}
                     </div>
 
-                    {/* Responsive grid for mobile */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {/* As many columns as fit without cutting off platform names */}
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
                         {activeSocials.slice(0, 6).map(([platform, data]) => (
                             <div
                                 key={platform}

@@ -17,6 +17,8 @@ import { useUserModuleStore } from "@/store/user.store";
 import { useUserModules } from "@/hooks/useUserModules";
 import { useBlogForm } from "@/hooks/useBlogForm";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDeleteDialog } from "@/components/custom/ConfirmDeleteDialog";
+import { htmlToText } from "@/lib/utils";
 import type { Blog } from "@/types";
 
 export default function BlogsPage() {
@@ -28,6 +30,7 @@ export default function BlogsPage() {
 	const [statusFilter, setStatusFilter] = useState<
 		"all" | "published" | "draft"
 	>("all");
+	const [blogToDelete, setBlogToDelete] = useState<Blog | null>(null);
 
 	useEffect(() => {
 		fetchModule("blogs");
@@ -38,7 +41,9 @@ export default function BlogsPage() {
 	const filteredBlogs = blogs.filter((blog: Blog) => {
 		const matchesSearch =
 			blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-			blog.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+			htmlToText(blog.content)
+				.toLowerCase()
+				.includes(searchQuery.toLowerCase()) ||
 			blog.author.name
 				.toLowerCase()
 				.includes(searchQuery.toLowerCase()) ||
@@ -225,11 +230,21 @@ export default function BlogsPage() {
 							key={blog._id}
 							blog={blog}
 							onEdit={() => openEditDialog(blog)}
-							onDelete={() => handleDelete(blog._id)}
+							onDelete={() => setBlogToDelete(blog)}
 						/>
 					))}
 				</div>
 			)}
+
+			<ConfirmDeleteDialog
+				open={Boolean(blogToDelete)}
+				onClose={() => setBlogToDelete(null)}
+				onConfirm={async () => {
+					if (blogToDelete) await handleDelete(blogToDelete._id);
+				}}
+				itemType="blog post"
+				itemName={blogToDelete?.title}
+			/>
 		</div>
 	);
 }

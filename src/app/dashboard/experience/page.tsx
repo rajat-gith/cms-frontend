@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,6 +10,8 @@ import { useUserModuleStore } from "@/store/user.store";
 import { useUserModules } from "@/hooks/useUserModules";
 import { useExperienceForm } from "@/hooks/useExperienceForm";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConfirmDeleteDialog } from "@/components/custom/ConfirmDeleteDialog";
+import type { Experience } from "@/types";
 
 export default function ExperiencePage() {
 	const { modules } = useUserModuleStore();
@@ -24,6 +26,8 @@ export default function ExperiencePage() {
 		handleSubmit,
 		handleDelete,
 	} = useExperienceForm();
+	const [experienceToDelete, setExperienceToDelete] =
+		useState<Experience | null>(null);
 
 	useEffect(() => {
 		fetchModule("experiences");
@@ -133,7 +137,7 @@ export default function ExperiencePage() {
 								key={experience._id}
 								experience={experience}
 								onEdit={openEditDialog}
-								onDelete={handleDelete}
+								onDelete={() => setExperienceToDelete(experience)}
 							/>
 						))}
 				</div>
@@ -146,6 +150,22 @@ export default function ExperiencePage() {
 				onSubmit={handleSubmit}
 				initialData={editingExperience}
 				isLoading={formLoading}
+			/>
+
+			<ConfirmDeleteDialog
+				open={Boolean(experienceToDelete)}
+				onClose={() => setExperienceToDelete(null)}
+				onConfirm={async () => {
+					if (experienceToDelete) {
+						await handleDelete(experienceToDelete._id);
+					}
+				}}
+				itemType="experience"
+				itemName={
+					experienceToDelete
+						? `${experienceToDelete.title} at ${experienceToDelete.company}`
+						: undefined
+				}
 			/>
 		</div>
 	);

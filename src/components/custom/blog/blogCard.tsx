@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Edit, Trash2, Calendar, User, Eye, EyeOff, Image } from "lucide-react";
 import { format } from "date-fns";
 import type { Blog } from "@/types";
+import { htmlToText } from "@/lib/utils";
 
 interface BlogCardProps {
 	blog: Blog;
@@ -97,6 +98,7 @@ export function BlogCard({ blog, onEdit, onDelete }: BlogCardProps) {
 						variant="outline"
 						size="sm"
 						onClick={() => onEdit(blog)}
+						aria-label={`Edit ${blog.title}`}
 						className="h-8 w-8 p-0"
 					>
 						<Edit className="h-4 w-4" />
@@ -105,6 +107,7 @@ export function BlogCard({ blog, onEdit, onDelete }: BlogCardProps) {
 						variant="outline"
 						size="sm"
 						onClick={() => onDelete(blog._id)}
+						aria-label={`Delete ${blog.title}`}
 						className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
 					>
 						<Trash2 className="h-4 w-4" />
@@ -115,7 +118,7 @@ export function BlogCard({ blog, onEdit, onDelete }: BlogCardProps) {
 			<CardContent className="pt-0">
 				<div className="space-y-3">
 					<p className="text-sm text-gray-700 dark:text-gray-300 break-words line-clamp-3">
-						{truncateContent(blog.content)}
+						{truncateContent(htmlToText(blog.content))}
 					</p>
 
 					{blog.tags && blog.tags.length > 0 && (

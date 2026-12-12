@@ -24,6 +24,7 @@ import { blogFormSchema, type BlogFormData } from "@/types/blog-form";
 import type { Blog } from "@/types";
 import { useUserModules } from "@/hooks/useUserModules";
 import { useUserModuleStore } from "@/store/user.store";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { toast } from "sonner";
 import Tiptap from "@/components/custom/blog/TipTap";
 
@@ -64,7 +65,8 @@ function BlogFormContent() {
 	const isEdit = Boolean(blogId);
 
 	const { modules } = useUserModuleStore();
-	const { createModuleItem, updateModuleItem, loading } = useUserModules();
+	const { fetchModule, createModuleItem, updateModuleItem, loading } =
+		useUserModules();
 
 	const [tagInput, setTagInput] = useState("");
 	const [tags, setTags] = useState<string[]>([]);
@@ -92,6 +94,12 @@ function BlogFormContent() {
 			publishedAt: "",
 		},
 	});
+
+	// The store is empty after a page refresh, so load the post being edited
+	const hasBlogs = modules.blogs.length > 0;
+	useEffect(() => {
+		if (isEdit && !hasBlogs) fetchModule("blogs");
+	}, [isEdit, hasBlogs, fetchModule]);
 
 	// Load blog data for editing
 	useEffect(() => {
@@ -167,9 +175,12 @@ function BlogFormContent() {
 			router.push("/dashboard/blog");
 		} catch (error) {
 			toast.error(
-				isEdit
-					? "Failed to update blog post"
-					: "Failed to create blog post"
+				getApiErrorMessage(
+					error,
+					isEdit
+						? "Failed to update blog post"
+						: "Failed to create blog post"
+				)
 			);
 		}
 	};
@@ -190,10 +201,10 @@ function BlogFormContent() {
 			} else {
 				await createModuleItem("blogs", formattedData);
 				toast.success("Draft created successfully!");
-				router.push("/dashboard/blog");
 			}
+			router.push("/dashboard/blog");
 		} catch (error) {
-			toast.error("Failed to save draft");
+			toast.error(getApiErrorMessage(error, "Failed to save draft"));
 		}
 	};
 
@@ -229,6 +240,20 @@ function BlogFormContent() {
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2">
 						{isEdit ? "Edit Post" : "New Post"}
+						{blog && (
+							<Badge
+								variant={
+									blog.isPublished ? "default" : "secondary"
+								}
+							>
+								{blog.isPublished ? (
+									<Eye className="h-3 w-3" />
+								) : (
+									<EyeOff className="h-3 w-3" />
+								)}
+								{blog.isPublished ? "Published" : "Draft"}
+							</Badge>
+						)}
 					</CardTitle>
 				</CardHeader>
 				<CardContent>
@@ -318,6 +343,7 @@ function BlogFormContent() {
 													onClick={() =>
 														handleRemoveTag(tag)
 													}
+													aria-label={`Remove tag ${tag}`}
 													className="ml-2 hover:text-red-600"
 												>
 													<X className="h-3 w-3" />
@@ -351,23 +377,13 @@ function BlogFormContent() {
 												</FormControl>
 												<div className="space-y-1 leading-none">
 													<FormLabel className="flex items-center gap-2 text-base">
-														{field.value ? (
-															<>
-																<Eye className="h-4 w-4" />
-																Publish this
-																blog post
-															</>
-														) : (
-															<>
-																<EyeOff className="h-4 w-4" />
-																Save as draft
-															</>
-														)}
+														<Eye className="h-4 w-4" />
+														Publish this blog post
 													</FormLabel>
 													<FormDescription>
 														{field.value
-															? "This blog post will be visible to others"
-															: "This blog post will be saved as a draft"}
+															? "It will be visible to others"
+															: "Not ticked: it stays a draft that only you can see"}
 													</FormDescription>
 												</div>
 											</FormItem>
@@ -416,25 +432,30 @@ function BlogFormContent() {
 								<div className="flex flex-wrap gap-3">
 									<Button
 										type="button"
-										variant="outline"
+										variant={
+											isPublished ? "outline" : "default"
+										}
 										onClick={handleSaveDraft}
 										disabled={loading}
 									>
 										<Save className="h-4 w-4 mr-2" />
-										Save Draft
+										{blog?.isPublished
+											? "Unpublish & Save Draft"
+											: "Save Draft"}
 									</Button>
-									<Button
-										type="submit"
-										disabled={loading}
-										className="bg-blue-600 hover:bg-blue-700"
-									>
-										{loading
-											? "Saving..."
-											: isEdit
-												? "Update"
-												: "Create"}{" "}
-										Blog
-									</Button>
+									{isPublished && (
+										<Button
+											type="submit"
+											disabled={loading}
+											className="bg-blue-600 hover:bg-blue-700"
+										>
+											{loading
+												? "Saving..."
+												: blog?.isPublished
+													? "Update Blog"
+													: "Publish Blog"}
+										</Button>
+									)}
 								</div>
 							</div>
 						</form>

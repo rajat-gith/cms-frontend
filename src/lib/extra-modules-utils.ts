@@ -1,4 +1,12 @@
 // File: lib/utils.ts (add these functions to your existing utils file)
+import type { ExtraModuleData } from "@/types/extra-module.type";
+
+/** The heading of an item: its title, name or role, depending on the type. */
+export function getItemName(item: ExtraModuleData): string {
+    if ("title" in item) return item.title;
+    if ("role" in item) return item.role;
+    return item.name;
+}
 
 export function formatDate(dateString: string | undefined): string {
     if (!dateString) return "";

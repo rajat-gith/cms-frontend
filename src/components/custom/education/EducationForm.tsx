@@ -12,8 +12,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { Plus, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Plus } from "lucide-react";
+import { RemovableTag } from "@/components/custom/RemovableTag";
+import { DATE_ORDER_MESSAGE, isEndBeforeStart } from "@/utils/validations";
 import { useState } from "react";
 
 interface EducationFormProps {
@@ -88,8 +89,12 @@ export function EducationForm({
 		}
 	};
 
+	const { startDate, endDate, isOngoing } = formData.periodOfCourse;
+	const hasDateError = !isOngoing && isEndBeforeStart(startDate, endDate);
+
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
+		if (hasDateError) return;
 		onSubmit(formData);
 	};
 
@@ -198,7 +203,20 @@ export function EducationForm({
 							value={formData.periodOfCourse.endDate}
 							onChange={handleInputChange}
 							disabled={formData.periodOfCourse.isOngoing}
+							aria-invalid={hasDateError}
+							aria-describedby={
+								hasDateError ? "endDate-error" : undefined
+							}
 						/>
+						{hasDateError && (
+							<p
+								id="endDate-error"
+								role="alert"
+								className="text-sm text-red-600"
+							>
+								{DATE_ORDER_MESSAGE}
+							</p>
+						)}
 					</div>
 				</div>
 				<div className="flex items-center space-x-2">
@@ -285,6 +303,7 @@ export function EducationForm({
 						value={skillInput}
 						onChange={(e) => setSkillInput(e.target.value)}
 						placeholder="Add a skill"
+						aria-label="Add a skill"
 						onKeyDown={(e) => {
 							if (e.key === "Enter") {
 								e.preventDefault();
@@ -297,16 +316,19 @@ export function EducationForm({
 						onClick={addSkill}
 						variant="outline"
 						size="sm"
+						aria-label="Add skill"
 					>
 						<Plus className="h-4 w-4" />
 					</Button>
 				</div>
 				{(formData.skills || []).length > 0 && (
 					<div className="flex flex-wrap gap-2">
-						{formData.skills!.map((skill, index) => (
-							<Badge key={index} variant="secondary">
-								{skill}
-							</Badge>
+						{formData.skills!.map((skill) => (
+							<RemovableTag
+								key={skill}
+								label={skill}
+								onRemove={() => removeSkill(skill)}
+							/>
 						))}
 					</div>
 				)}
@@ -319,6 +341,7 @@ export function EducationForm({
 						value={courseworkInput}
 						onChange={(e) => setCourseworkInput(e.target.value)}
 						placeholder="Add coursework"
+						aria-label="Add coursework"
 						onKeyDown={(e) => {
 							if (e.key === "Enter") {
 								e.preventDefault();
@@ -331,21 +354,20 @@ export function EducationForm({
 						onClick={addCoursework}
 						variant="outline"
 						size="sm"
+						aria-label="Add coursework to list"
 					>
 						<Plus className="h-4 w-4" />
 					</Button>
 				</div>
 				{(formData.courseworks || []).length > 0 && (
 					<div className="flex flex-wrap gap-2">
-						{formData.courseworks!.map((coursework, index) => (
-							<Badge
-								key={index}
+						{formData.courseworks!.map((coursework) => (
+							<RemovableTag
+								key={coursework}
+								label={coursework}
 								variant="outline"
-								className="cursor-pointer"
-								onClick={() => removeCoursework(coursework)}
-							>
-								{coursework} <X className="h-3 w-3 ml-1" />
-							</Badge>
+								onRemove={() => removeCoursework(coursework)}
+							/>
 						))}
 					</div>
 				)}

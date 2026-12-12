@@ -6,7 +6,6 @@ export const certificationUtils = {
 	 * Check if a certification is expired
 	 */
 	isExpired: (certification: Certification): boolean => {
-		if (certification.isExpired) return true;
 		if (!certification.expirationDate) return false;
 		return new Date(certification.expirationDate) < new Date();
 	},

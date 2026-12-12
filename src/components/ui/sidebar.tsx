@@ -13,7 +13,11 @@ interface SidebarProps {
 export default function Sidebar({ isCollapsed, onNavigate }: SidebarProps) {
     const pathname = usePathname();
 
-    const isActivePath = (href: string) => pathname === href;
+    // Also matches sub-pages such as /dashboard/extra/language. /dashboard is
+    // the parent of every page, so it has to match exactly.
+    const isActivePath = (href: string) =>
+        pathname === href ||
+        (href !== "/dashboard" && pathname.startsWith(`${href}/`));
 
     return (
         <div
@@ -31,6 +35,8 @@ export default function Sidebar({ isCollapsed, onNavigate }: SidebarProps) {
                             key={label}
                             href={href || "#"}
                             onClick={onNavigate}
+                            aria-label={label}
+                            aria-current={isActive ? "page" : undefined}
                             className={cn(
                                 "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                                 "outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",

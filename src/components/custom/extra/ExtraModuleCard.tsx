@@ -21,13 +21,17 @@ import type {
     Interest,
     AwardHonor,
 } from "@/types/extra-module.type";
-import { formatDate } from "@/lib/extra-modules-utils";
+import {
+    formatDate,
+    formatDateRange,
+    getItemName,
+} from "@/lib/extra-modules-utils";
 
 interface ExtraModuleCardProps {
     item: ExtraModuleData;
     type: ExtraModuleType;
     onEdit: (item: ExtraModuleData) => void;
-    onDelete: (id: string) => void;
+    onDelete: (item: ExtraModuleData) => void;
 }
 
 export function ExtraModuleCard({
@@ -36,19 +40,20 @@ export function ExtraModuleCard({
     onEdit,
     onDelete,
 }: ExtraModuleCardProps) {
-    const formatPeriod = (period: {
-        startDate?: string;
-        endDate?: string;
-        isOngoing: boolean;
-    }) => {
-        if (!period.startDate) return null;
-        const start = formatDate(period.startDate);
-        const end = period.isOngoing
-            ? "Present"
-            : period.endDate
-                ? formatDate(period.endDate)
-                : "Present";
-        return `${start} - ${end}`;
+    const renderPeriod = (period?: Volunteering["period"]) => {
+        const label = formatDateRange(
+            period?.startDate,
+            period?.endDate,
+            period?.isOngoing
+        );
+        if (!label) return null;
+
+        return (
+            <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
+                <Calendar className="h-4 w-4" />
+                <span>{label}</span>
+            </div>
+        );
     };
 
     const renderLanguageCard = (language: Language) => (
@@ -83,12 +88,7 @@ export function ExtraModuleCard({
                 </p>
             )}
 
-            {volunteering.period && (
-                <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
-                    <Calendar className="h-4 w-4" />
-                    <span>{formatPeriod(volunteering.period)}</span>
-                </div>
-            )}
+            {renderPeriod(volunteering.period)}
 
             {volunteering.location && (
                 <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
@@ -144,12 +144,7 @@ export function ExtraModuleCard({
                 </div>
             )}
 
-            {extracurricular.period && (
-                <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
-                    <Calendar className="h-4 w-4" />
-                    <span>{formatPeriod(extracurricular.period)}</span>
-                </div>
-            )}
+            {renderPeriod(extracurricular.period)}
 
             {extracurricular.location && (
                 <div className="flex items-center gap-1 text-sm text-muted-foreground mb-2">
@@ -268,6 +263,7 @@ export function ExtraModuleCard({
                         variant="ghost"
                         size="icon"
                         onClick={() => onEdit(item)}
+                        aria-label={`Edit ${getItemName(item)}`}
                         className="h-8 w-8"
                     >
                         <Edit2 className="h-4 w-4" />
@@ -275,7 +271,8 @@ export function ExtraModuleCard({
                     <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => onDelete(item._id)}
+                        onClick={() => onDelete(item)}
+                        aria-label={`Delete ${getItemName(item)}`}
                         className="h-8 w-8 text-destructive hover:text-destructive"
                     >
                         <Trash2 className="h-4 w-4" />

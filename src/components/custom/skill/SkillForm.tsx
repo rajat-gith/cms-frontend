@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { useUserModules } from "@/hooks/useUserModules";
+import { getApiErrorMessage } from "@/lib/api-error";
 import type { Skill, CreateSkillData, UpdateSkillData } from "@/types/index";
 
 interface SkillFormProps {
@@ -118,9 +119,12 @@ export function SkillForm({ isOpen, onClose, skill, mode }: SkillFormProps) {
 			onClose();
 		} catch (error) {
 			toast.error(
-				mode === "create"
-					? "Failed to create skill"
-					: "Failed to update skill"
+				getApiErrorMessage(
+					error,
+					mode === "create"
+						? "Failed to create skill"
+						: "Failed to update skill"
+				)
 			);
 		}
 	};

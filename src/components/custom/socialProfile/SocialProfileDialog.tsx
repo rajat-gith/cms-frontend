@@ -30,8 +30,12 @@ export function SocialProfileDialog({
     loading = false,
 }: SocialProfileDialogProps) {
     const handleSubmit = async (data: SocialProfileFormData) => {
-        await onSubmit(data);
-        onOpenChange(false);
+        try {
+            await onSubmit(data);
+            onOpenChange(false);
+        } catch {
+            // Already reported by onSubmit. Stay open so it can be corrected.
+        }
     };
 
     return (

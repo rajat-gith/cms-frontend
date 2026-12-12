@@ -10,6 +10,8 @@ import { SocialProfileCard } from "./SocialProfileCard";
 import { SocialProfileDialog } from "./SocialProfileDialog";
 import { useSocialProfile } from "@/hooks/useSocialProfile";
 import { Plus, Search, Users, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ConfirmDeleteDialog } from "@/components/custom/ConfirmDeleteDialog";
+import { getApiErrorMessage } from "@/lib/api-error";
 import { toast } from "sonner";
 import type {
     SocialProfile,
@@ -32,6 +34,8 @@ export function SocialProfileList() {
         SocialProfile | undefined
     >();
     const [filter, setFilter] = useState<"all" | "public" | "private">("all");
+    const [profileToDelete, setProfileToDelete] =
+        useState<SocialProfile | null>(null);
 
     // Filter profiles based on search term and visibility filter
     const filteredProfiles =
@@ -88,27 +92,37 @@ export function SocialProfileList() {
             }
         } catch (error) {
             toast.error(
-                editingProfile
-                    ? "Failed to update profile"
-                    : "Failed to create profile"
+                getApiErrorMessage(
+                    error,
+                    editingProfile
+                        ? "Failed to update profile"
+                        : "Failed to create profile"
+                )
             );
+            // Lets the dialog stay open, so what was typed isn't lost
+            throw error;
         }
     };
 
     const handleDelete = async (id: string) => {
-        if (
-            window.confirm(
-                "Are you sure you want to delete this social profile?"
-            )
-        ) {
-            try {
-                await deleteSocialProfile(id);
-                toast.success("Social profile deleted successfully");
-            } catch (error) {
-                toast.error("Failed to delete social profile");
-            }
+        try {
+            await deleteSocialProfile(id);
+            toast.success("Social profile deleted successfully");
+        } catch (error) {
+            toast.error(
+                getApiErrorMessage(error, "Failed to delete social profile")
+            );
         }
     };
+
+    // Something that tells one profile from another in the delete dialog
+    const getProfileName = ({ socials }: SocialProfile) =>
+        socials.email ||
+        socials.linkedin?.username ||
+        socials.github?.username ||
+        socials.twitter?.username ||
+        socials.phone ||
+        undefined;
 
     const publicCount = socialProfiles?.filter((p) => p.isPublic).length || 0;
     const privateCount = socialProfiles?.filter((p) => !p.isPublic).length || 0;
@@ -298,13 +312,13 @@ export function SocialProfileList() {
                             </CardContent>
                         </Card>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                             {filteredProfiles.map((profile) => (
                                 <SocialProfileCard
                                     key={profile._id}
                                     profile={profile}
                                     onEdit={() => handleEdit(profile)}
-                                    onDelete={() => handleDelete(profile._id)}
+                                    onDelete={() => setProfileToDelete(profile)}
                                 />
                             ))}
                         </div>
@@ -318,6 +332,22 @@ export function SocialProfileList() {
                 onOpenChange={setDialogOpen}
                 profile={editingProfile}
                 onSubmit={handleSubmit}
+            />
+
+            <ConfirmDeleteDialog
+                open={Boolean(profileToDelete)}
+                onClose={() => setProfileToDelete(null)}
+                onConfirm={async () => {
+                    if (profileToDelete) {
+                        await handleDelete(profileToDelete._id);
+                    }
+                }}
+                itemType="social profile"
+                itemName={
+                    profileToDelete
+                        ? getProfileName(profileToDelete)
+                        : undefined
+                }
             />
         </div>
     );

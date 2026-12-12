@@ -228,20 +228,6 @@ const Tiptap = ({ value, onChange }: TiptapProps) => {
 			<div className="p-3 sm:p-4 prose max-w-none dark:prose-invert min-h-[300px] break-words">
 				<EditorContent editor={editor} />
 			</div>
-
-			{/* Preview Output */}
-			<div className="border-t mt-2 sm:mt-4 p-3 sm:p-4 bg-white dark:bg-gray-950 space-y-4 text-sm sm:text-base">
-				<details open>
-					<summary className="text-base font-semibold cursor-pointer">
-						🔍 HTML Output
-					</summary>
-					<pre className="bg-gray-100 dark:bg-gray-800 text-sm p-2 rounded max-h-[300px] overflow-auto whitespace-pre-wrap break-words">
-						{value}
-					</pre>
-				</details>
-
-				
-			</div>
 		</div>
 	);
 };
