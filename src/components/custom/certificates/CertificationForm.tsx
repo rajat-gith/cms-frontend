@@ -150,7 +150,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 							)}
 						/>
 						{errors.name && (
-							<p className="text-sm text-red-600">
+							<p className="text-sm text-red-600 dark:text-red-400">
 								{errors.name.message}
 							</p>
 						)}
@@ -181,7 +181,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 							)}
 						/>
 						{errors.issuingOrganization && (
-							<p className="text-sm text-red-600">
+							<p className="text-sm text-red-600 dark:text-red-400">
 								{errors.issuingOrganization.message}
 							</p>
 						)}
@@ -219,7 +219,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 							)}
 						/>
 						{errors.issueDate && (
-							<p className="text-sm text-red-600">
+							<p className="text-sm text-red-600 dark:text-red-400">
 								{errors.issueDate.message}
 							</p>
 						)}
@@ -250,7 +250,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 							)}
 						/>
 						{errors.expirationDate && (
-							<p className="text-sm text-red-600">
+							<p className="text-sm text-red-600 dark:text-red-400">
 								{errors.expirationDate.message}
 							</p>
 						)}
@@ -320,7 +320,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 						)}
 					/>
 					{errors.credentialURL && (
-						<p className="text-sm text-red-600">
+						<p className="text-sm text-red-600 dark:text-red-400">
 							{errors.credentialURL.message}
 						</p>
 					)}

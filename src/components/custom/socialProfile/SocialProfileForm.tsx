@@ -217,7 +217,7 @@ export function SocialProfileForm({
                                     <p
                                         id="phone-error"
                                         role="alert"
-                                        className="text-sm text-red-600"
+                                        className="text-sm text-red-600 dark:text-red-400"
                                     >
                                         Enter a valid phone number, e.g. +91
                                         98765 43210

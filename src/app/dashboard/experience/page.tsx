@@ -83,11 +83,11 @@ export default function ExperiencePage() {
 			{/* Header */}
 			<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 				<div>
-					<h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+					<h1 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-2">
 						<Briefcase className="h-6 w-6 sm:h-8 sm:w-8" />
 						Work Experience
 					</h1>
-					<p className="text-gray-600 dark:text-gray-400 mt-1">
+					<p className="text-muted-foreground mt-1">
 						Manage your professional work experience and roles
 					</p>
 				</div>
@@ -102,13 +102,13 @@ export default function ExperiencePage() {
 
 			{/* Content */}
 			{experiences.length === 0 ? (
-				<Card className="border-2 border-dashed border-gray-300 dark:border-gray-700">
+				<Card className="border-2 border-dashed border-border">
 					<CardContent className="flex flex-col items-center justify-center py-12 text-center">
-						<Briefcase className="h-12 w-12 text-gray-400 dark:text-gray-600 mb-4" />
-						<h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+						<Briefcase className="h-12 w-12 text-muted-foreground mb-4" />
+						<h3 className="text-lg font-semibold text-foreground mb-2">
 							No work experience added yet
 						</h3>
-						<p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+						<p className="text-muted-foreground mb-6 max-w-md">
 							Start building your professional profile by adding
 							your work experience, internships, and other
 							professional roles.

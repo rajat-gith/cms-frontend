@@ -50,7 +50,7 @@ export const LocationSelect = ({
 								<SelectItem
 									key={option.key}
 									value={option.value}
-									className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
+									className="cursor-pointer hover:bg-accent"
 								>
 									{option.label}
 								</SelectItem>
@@ -66,7 +66,7 @@ export const LocationSelect = ({
 						)}
 						<SelectItem
 							value="others"
-							className="cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
+							className="cursor-pointer hover:bg-accent"
 						>
 							Other (specify)
 						</SelectItem>

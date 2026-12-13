@@ -27,15 +27,15 @@ export function EducationCard({
 		<div className="border rounded-lg p-4 hover:shadow-md transition-shadow">
 			<div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
 				<div className="flex items-start gap-3 min-w-0">
-					<GraduationCap className="h-6 w-6 text-blue-600 mt-1 flex-shrink-0" />
+					<GraduationCap className="h-6 w-6 text-blue-600 dark:text-blue-400 mt-1 flex-shrink-0" />
 					<div className="min-w-0">
 						<h3 className="text-xl font-semibold break-words">
 							{education.courseName}
 						</h3>
-						<p className="text-lg text-gray-700">
+						<p className="text-lg text-foreground/80">
 							{education.degree}
 						</p>
-						<div className="flex items-center gap-2 text-gray-600 mt-1">
+						<div className="flex items-center gap-2 text-muted-foreground mt-1">
 							<BookOpen className="h-4 w-4 flex-shrink-0" />
 							<span className="break-words">{education.institute}</span>
 						</div>
@@ -54,14 +54,14 @@ export function EducationCard({
 						variant="ghost"
 						size="sm"
 						onClick={onDelete}
-						className="text-red-600 hover:text-red-700 cursor-pointer"
+						className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 cursor-pointer"
 					>
 						Delete
 					</Button>
 				</div>
 			</div>
 
-			<div className="flex flex-wrap gap-4 text-sm text-gray-600 mb-3">
+			<div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-3">
 				<div className="flex items-center gap-1">
 					<Calendar className="h-4 w-4" />
 					<span>
@@ -85,7 +85,7 @@ export function EducationCard({
 
 			{education.skills && education.skills.length > 0 && (
 				<div className="mb-3">
-					<p className="text-sm font-medium text-gray-700 mb-2">
+					<p className="text-sm font-medium text-foreground/80 mb-2">
 						Skills:
 					</p>
 					<div className="flex flex-wrap gap-1">
@@ -104,7 +104,7 @@ export function EducationCard({
 
 			{education.courseworks && education.courseworks.length > 0 && (
 				<div>
-					<p className="text-sm font-medium text-gray-700 mb-2">
+					<p className="text-sm font-medium text-foreground/80 mb-2">
 						Courseworks:
 					</p>
 					<div className="flex flex-wrap gap-1">

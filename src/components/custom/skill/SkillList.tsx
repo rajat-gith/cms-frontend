@@ -98,8 +98,8 @@ export function SkillsList({ skills }: SkillsListProps) {
 			{/* Header Section */}
 			<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
 				<div>
-					<h2 className="text-2xl font-bold text-gray-900">Skills</h2>
-					<p className="text-gray-600 mt-1">
+					<h2 className="text-2xl font-bold text-foreground">Skills</h2>
+					<p className="text-muted-foreground mt-1">
 						Manage your professional skills and expertise levels
 					</p>
 				</div>
@@ -114,49 +114,49 @@ export function SkillsList({ skills }: SkillsListProps) {
 
 			{/* Stats Section */}
 			{skills.length > 0 && (
-				<div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-gray-50 rounded-lg">
+				<div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-muted rounded-lg">
 					<div className="text-center">
-						<div className="text-2xl font-bold text-blue-600">
+						<div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
 							{skillStats.total}
 						</div>
-						<div className="text-sm text-gray-600">
+						<div className="text-sm text-muted-foreground">
 							Total Skills
 						</div>
 					</div>
 					<div className="text-center">
-						<div className="text-2xl font-bold text-green-600">
+						<div className="text-2xl font-bold text-green-700 dark:text-green-400">
 							{skillStats.byLevel["Expert"] || 0}
 						</div>
-						<div className="text-sm text-gray-600">
+						<div className="text-sm text-muted-foreground">
 							Expert Level
 						</div>
 					</div>
 					<div className="text-center">
-						<div className="text-2xl font-bold text-blue-600">
+						<div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
 							{skillStats.byLevel["Advanced"] || 0}
 						</div>
-						<div className="text-sm text-gray-600">
+						<div className="text-sm text-muted-foreground">
 							Advanced Level
 						</div>
 					</div>
 					<div className="text-center">
-						<div className="text-2xl font-bold text-purple-600">
+						<div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
 							{Object.keys(skillStats.byCategory).length}
 						</div>
-						<div className="text-sm text-gray-600">Categories</div>
+						<div className="text-sm text-muted-foreground">Categories</div>
 					</div>
 				</div>
 			)}
 
 			{/* Search and Filter Section */}
 			{skills.length > 0 && (
-				<div className="flex flex-col lg:flex-row gap-4 p-4 bg-white border rounded-lg">
+				<div className="flex flex-col lg:flex-row gap-4 p-4 bg-card border rounded-lg">
 					<div className="flex-1">
 						<Label htmlFor="search" className="sr-only">
 							Search skills
 						</Label>
 						<div className="relative">
-							<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+							<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
 							<Input
 								id="search"
 								placeholder="Search skills by name or category..."
@@ -252,7 +252,7 @@ export function SkillsList({ skills }: SkillsListProps) {
 				</div>
 			) : skills.length > 0 ? (
 				<div className="text-center py-12">
-					<div className="text-gray-500 mb-4">
+					<div className="text-muted-foreground mb-4">
 						<Search className="h-12 w-12 mx-auto mb-4 opacity-50" />
 						<p className="text-lg">
 							No skills match your current filters
@@ -271,10 +271,10 @@ export function SkillsList({ skills }: SkillsListProps) {
 				</div>
 			) : (
 				<div className="text-center py-12">
-					<div className="text-gray-500 mb-4">
+					<div className="text-muted-foreground mb-4">
 						<BarChart3 className="h-12 w-12 mx-auto mb-4 opacity-50" />
 						<p className="text-lg">No skills added yet</p>
-						<p className="text-sm text-gray-400">
+						<p className="text-sm text-muted-foreground">
 							Start building your professional profile by adding
 							your first skill
 						</p>

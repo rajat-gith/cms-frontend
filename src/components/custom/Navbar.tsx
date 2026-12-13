@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CircleUserRound, ChevronDown, UserCircle } from "lucide-react";
+import { ChevronDown, UserCircle } from "lucide-react";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { useIsSignedIn } from "@/hooks/useIsSignedIn";
 import { useUserStore } from "@/store/user.store";
 import {
     DropdownMenu,
@@ -20,11 +22,8 @@ export default function Navbar() {
     const router = useRouter();
     const pathname = usePathname();
 
-    // Cookies can't be read while rendering on the server
-    const [hasToken, setHasToken] = useState(false);
-    useEffect(() => {
-        setHasToken(Boolean(Cookies.get("token")));
-    }, [pathname, isAuthenticated]);
+    const isSignedIn = useIsSignedIn();
+    const isAuthPage = pathname.startsWith("/auth/");
 
     const handleLogout = () => {
         Cookies.remove("token");
@@ -34,13 +33,13 @@ export default function Navbar() {
 
     return (
         <nav
-            className="shrink-0 w-full z-50 border-b border-white/20 bg-background/95"
+            className="shrink-0 w-full z-50 border-b bg-background"
             style={{ paddingTop: "env(safe-area-inset-top)" }}
         >
             <div className="h-16 px-4 sm:px-6 flex items-center justify-between">
                 <Link
-                    href={hasToken ? "/dashboard" : "/"}
-                    aria-label={hasToken ? "Go to dashboard" : "Go to home page"}
+                    href={isSignedIn ? "/dashboard" : "/"}
+                    aria-label={isSignedIn ? "Go to dashboard" : "Go to home page"}
                     className="flex items-center gap-3"
                 >
                     <Image
@@ -49,40 +48,56 @@ export default function Navbar() {
                         width={40}
                         height={40}
                         priority
+                        className="dark:invert dark:mix-blend-screen"
                     />
                 </Link>
 
-                {isAuthenticated && userProfile && (
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <button className="flex items-center gap-2 text-black dark:text-white bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 pl-2 pr-3 py-2 rounded-full shadow-md transition-all cursor-pointer duration-200">
-                                <UserCircle className="w-7 h-7" />   {/* cleaner circular avatar */}
-                                <span className="hidden sm:block text-base font-medium">
-                                    {userProfile.username ?? "User"}
-                                </span>
-                                <ChevronDown className="w-4 h-4 opacity-60" />
-                            </button>
-                        </DropdownMenuTrigger>
+                <div className="flex items-center gap-2">
+                    <ThemeToggle />
 
-                        <DropdownMenuContent
-                            align="end"
-                            className="bg-muted dark:bg-gray-900 shadow-lg rounded-lg border border-gray-200 dark:border-gray-700 p-2 w-40"
-                        >
-                            <DropdownMenuItem
-                                onClick={() => router.push("/profile")}
-                                className="cursor-pointer text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md px-3 py-2 transition"
+                    {isSignedIn === false && !isAuthPage && (
+                        <>
+                            <Button variant="ghost" asChild>
+                                <Link href="/auth/login">Log in</Link>
+                            </Button>
+                            <Button asChild>
+                                <Link href="/auth/signup">Sign up</Link>
+                            </Button>
+                        </>
+                    )}
+
+                    {isAuthenticated && userProfile && (
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <button className="flex items-center gap-2 text-secondary-foreground bg-secondary hover:bg-secondary/80 pl-2 pr-3 py-1.5 rounded-full border transition-colors cursor-pointer">
+                                    <UserCircle className="w-7 h-7" />
+                                    <span className="hidden sm:block text-base font-medium">
+                                        {userProfile.username ?? "User"}
+                                    </span>
+                                    <ChevronDown className="w-4 h-4 opacity-60" />
+                                </button>
+                            </DropdownMenuTrigger>
+
+                            <DropdownMenuContent
+                                align="end"
+                                className="p-2 w-40"
                             >
-                                Profile
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                                onClick={handleLogout}
-                                className="cursor-pointer text-red-500 hover:bg-red-100 dark:hover:bg-red-800 rounded-md px-3 py-2 transition"
-                            >
-                                Logout
-                            </DropdownMenuItem>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                )}
+                                <DropdownMenuItem
+                                    onClick={() => router.push("/profile")}
+                                    className="cursor-pointer px-3 py-2"
+                                >
+                                    Profile
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                    onClick={handleLogout}
+                                    className="cursor-pointer text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400 px-3 py-2"
+                                >
+                                    Logout
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    )}
+                </div>
             </div>
         </nav>
     );

@@ -67,7 +67,7 @@ const Tiptap = ({ value, onChange }: TiptapProps) => {
 	return (
 		<div className="border rounded-md w-full max-w-4xl mx-auto overflow-hidden">
 			{/* Toolbar */}
-			<div className="flex flex-wrap gap-1 border-b p-2 bg-gray-100 dark:bg-gray-800 overflow-x-auto max-w-full scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600">
+			<div className="flex flex-wrap gap-1 border-b p-2 bg-muted overflow-x-auto max-w-full scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600">
 				{/* Render formatting buttons */}
 				{renderButton(
 					"Bold",

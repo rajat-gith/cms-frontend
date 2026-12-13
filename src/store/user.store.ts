@@ -70,9 +70,11 @@ export const useUserStore = create<UserStore>((set) => ({
 
 	setUserProfile: (user) =>
 		set((state) => {
+			// The profile response doesn't include API keys. Keep the ones
+			// already loaded, whichever request finishes first.
 			const apiCredentials = Array.isArray(user.apiCredentials)
 				? user.apiCredentials
-				: [];
+				: (state.userProfile?.apiCredentials ?? []);
 
 			const updatedProfile = {
 				...(state.userProfile ?? {}),

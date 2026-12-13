@@ -49,15 +49,15 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 	const getLevelBadgeColor = (level: string) => {
 		switch (level) {
 			case "Beginner":
-				return "bg-red-100 text-red-800 hover:bg-red-200";
+				return "bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-900";
 			case "Intermediate":
-				return "bg-yellow-100 text-yellow-800 hover:bg-yellow-200";
+				return "bg-yellow-100 dark:bg-yellow-950 text-yellow-800 dark:text-yellow-300 hover:bg-yellow-200 dark:hover:bg-yellow-900";
 			case "Advanced":
-				return "bg-blue-100 text-blue-800 hover:bg-blue-200";
+				return "bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-900";
 			case "Expert":
-				return "bg-green-100 text-green-800 hover:bg-green-200";
+				return "bg-green-100 dark:bg-green-950 text-green-800 dark:text-green-300 hover:bg-green-200 dark:hover:bg-green-900";
 			default:
-				return "bg-gray-100 text-gray-800 hover:bg-gray-200";
+				return "bg-muted text-foreground hover:bg-accent";
 		}
 	};
 
@@ -83,7 +83,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 					{/* Add padding-right so text doesn't overlap with menu */}
 					<div className="flex items-start justify-between pr-12">
 						<div className="flex-1 min-w-0">
-							<h3 className="font-semibold text-lg text-gray-900 mb-2 break-words">
+							<h3 className="font-semibold text-lg text-foreground mb-2 break-words">
 								{skill.name}
 							</h3>
 
@@ -97,7 +97,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 								{skill.category && (
 									<Badge
 										variant="outline"
-										className="text-gray-600 border-gray-300 break-words"
+										className="text-muted-foreground border-border break-words"
 									>
 										<Tag className="w-3 h-3 mr-1" />
 										{skill.category}
@@ -106,7 +106,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 							</div>
 
 							{/* Progress Bar */}
-							<div className="w-full bg-gray-200 rounded-full h-2">
+							<div className="w-full bg-foreground/10 rounded-full h-2">
 								<div
 									className={`h-2 rounded-full transition-all duration-300 ${skill.level === "Beginner"
 											? "bg-red-500"
@@ -146,7 +146,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 								</DropdownMenuItem>
 								<DropdownMenuItem
 									onClick={() => setShowDeleteDialog(true)}
-									className="cursor-pointer text-red-600 focus:text-red-600"
+									className="cursor-pointer text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400"
 								>
 									<Trash2 className="mr-2 h-4 w-4" />
 									Delete
@@ -157,7 +157,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 				</CardHeader>
 
 				<CardContent className="pt-0">
-					<div className="text-sm text-gray-500">
+					<div className="text-sm text-muted-foreground">
 						Added{" "}
 						{new Date(skill.createdAt).toLocaleDateString("en-US", {
 							year: "numeric",
@@ -187,7 +187,7 @@ export function SkillCard({ skill, onEdit }: SkillCardProps) {
 						<AlertDialogAction
 							onClick={handleDelete}
 							disabled={loading}
-							className="bg-red-600 hover:bg-red-700 cursor-pointer"
+							className="bg-red-600 hover:bg-red-700 cursor-pointer text-white"
 						>
 							{loading ? "Deleting..." : "Delete"}
 						</AlertDialogAction>

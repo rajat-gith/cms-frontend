@@ -132,7 +132,7 @@ export function SocialProfileList() {
             <Card>
                 <CardContent className="flex items-center justify-center py-8">
                     <div className="text-center">
-                        <p className="text-red-500 mb-2">
+                        <p className="text-red-600 dark:text-red-400 mb-2">
                             Error loading social profiles
                         </p>
                         <Button
@@ -185,12 +185,12 @@ export function SocialProfileList() {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                            <Eye className="h-4 w-4 text-green-500" />
+                            <Eye className="h-4 w-4 text-green-700 dark:text-green-400" />
                             <div>
                                 <p className="text-sm text-muted-foreground">
                                     Public
                                 </p>
-                                <p className="text-2xl font-bold text-green-500">
+                                <p className="text-2xl font-bold text-green-700 dark:text-green-400">
                                     {publicCount}
                                 </p>
                             </div>
@@ -201,12 +201,12 @@ export function SocialProfileList() {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                            <EyeOff className="h-4 w-4 text-orange-500" />
+                            <EyeOff className="h-4 w-4 text-orange-700 dark:text-orange-400" />
                             <div>
                                 <p className="text-sm text-muted-foreground">
                                     Private
                                 </p>
-                                <p className="text-2xl font-bold text-orange-500">
+                                <p className="text-2xl font-bold text-orange-700 dark:text-orange-400">
                                     {privateCount}
                                 </p>
                             </div>
@@ -217,12 +217,12 @@ export function SocialProfileList() {
                 <Card>
                     <CardContent className="p-4">
                         <div className="flex items-center gap-2">
-                            <Search className="h-4 w-4 text-blue-500" />
+                            <Search className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                             <div>
                                 <p className="text-sm text-muted-foreground">
                                     Filtered
                                 </p>
-                                <p className="text-2xl font-bold text-blue-500">
+                                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
                                     {filteredProfiles.length}
                                 </p>
                             </div>

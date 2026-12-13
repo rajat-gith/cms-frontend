@@ -44,8 +44,8 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 		<Card
 			className={`transition-all duration-200 hover:shadow-md ${
 				isExpired
-					? "border-red-200 bg-red-50/30"
-					: "border-gray-200 hover:border-gray-300"
+					? "border-red-200 dark:border-red-800 bg-red-50/30 dark:bg-red-950/40"
+					: "border-border hover:border-foreground/20"
 			}`}
 		>
 			<CardHeader className="pb-3">
@@ -54,17 +54,17 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 						<div
 							className={`p-2 rounded-lg ${
 								isExpired
-									? "bg-red-100 text-red-600"
-									: "bg-blue-100 text-blue-600"
+									? "bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400"
+									: "bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400"
 							}`}
 						>
 							<Award className="h-5 w-5" />
 						</div>
 						<div className="flex-1 min-w-0">
-							<CardTitle className="text-lg font-semibold text-gray-900 leading-tight">
+							<CardTitle className="text-lg font-semibold text-foreground leading-tight">
 								{certification.name}
 							</CardTitle>
-							<div className="flex items-center mt-1 text-sm text-gray-600">
+							<div className="flex items-center mt-1 text-sm text-muted-foreground">
 								<Building2 className="h-4 w-4 mr-1" />
 								<span className="truncate">
 									{certification.issuingOrganization}
@@ -93,7 +93,7 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onClick={() => onDelete(certification._id)}
-								className="text-red-600 focus:text-red-600"
+								className="text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400"
 							>
 								<Trash2 className="h-4 w-4 mr-2" />
 								Delete
@@ -107,7 +107,7 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 				<div className="space-y-3">
 					{/* Status and Dates */}
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
+						<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
 							<div className="flex items-center">
 								<Calendar className="h-4 w-4 mr-1" />
 								<span>
@@ -138,7 +138,7 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 						) : (
 							<Badge
 								variant="outline"
-								className="flex items-center text-xs text-green-700 border-green-300 bg-green-50"
+								className="flex items-center text-xs text-green-700 dark:text-green-300 border-green-300 dark:border-green-800 bg-green-50 dark:bg-green-950/40"
 							>
 								<CheckCircle2 className="h-3 w-3 mr-1" />
 								Active
@@ -183,9 +183,9 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 					)}
 
 					{/* Credential Info */}
-					<div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+					<div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border">
 						{certification.credentialId && (
-							<div className="text-xs text-gray-500 break-all">
+							<div className="text-xs text-muted-foreground break-all">
 								ID: {certification.credentialId}
 							</div>
 						)}
@@ -194,7 +194,7 @@ export const CertificationCard: React.FC<CertificationCardProps> = ({
 							<Button
 								variant="ghost"
 								size="sm"
-								className="h-8 text-xs text-blue-600 hover:text-blue-700"
+								className="h-8 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
 								onClick={() =>
 									window.open(
 										certification.credentialURL,

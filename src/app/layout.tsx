@@ -3,6 +3,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/custom/Navbar";
 import { UserProvider } from "@/providers/UserProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 import "./globals.css";
 
@@ -35,15 +36,24 @@ export default function RootLayout({
 }>) {
     return (
         <GoogleOAuthProvider clientId={CLIENT_ID!}>
-            <html lang="en" className={openSans.className}>
+            {/* The theme class is set before React loads, so it differs from the server's HTML */}
+            <html
+                lang="en"
+                className={openSans.className}
+                suppressHydrationWarning
+            >
                 <body className="h-dvh flex flex-col overflow-hidden">
-                    <Navbar />
-                    <UserProvider>
-                        <div className="flex-1 min-h-0 overflow-auto">
-                            <main className="h-full min-h-full">{children}</main>
-                        </div>
-                    </UserProvider>
-                    <Toaster richColors />
+                    <ThemeProvider>
+                        <Navbar />
+                        <UserProvider>
+                            <div className="flex-1 min-h-0 overflow-auto">
+                                <main className="h-full min-h-full">
+                                    {children}
+                                </main>
+                            </div>
+                        </UserProvider>
+                        <Toaster richColors />
+                    </ThemeProvider>
                 </body>
             </html>
         </GoogleOAuthProvider>

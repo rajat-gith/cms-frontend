@@ -34,22 +34,22 @@ function BlogFormSkeleton() {
 		<div className="container mx-auto p-4 sm:p-6 max-w-4xl">
 			<div className="flex items-center justify-between mb-8">
 				<div className="flex items-center gap-4">
-					<div className="w-24 h-8 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+					<div className="w-24 h-8 bg-foreground/10 rounded animate-pulse"></div>
 					<div>
-						<div className="w-48 h-8 bg-gray-200 dark:bg-gray-700 rounded animate-pulse mb-2"></div>
-						<div className="w-32 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+						<div className="w-48 h-8 bg-foreground/10 rounded animate-pulse mb-2"></div>
+						<div className="w-32 h-4 bg-foreground/10 rounded animate-pulse"></div>
 					</div>
 				</div>
 			</div>
 			<Card>
 				<CardHeader>
-					<div className="w-24 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+					<div className="w-24 h-6 bg-foreground/10 rounded animate-pulse"></div>
 				</CardHeader>
 				<CardContent>
 					<div className="space-y-8">
-						<div className="w-full h-12 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-						<div className="w-full h-64 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-						<div className="w-full h-12 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+						<div className="w-full h-12 bg-foreground/10 rounded animate-pulse"></div>
+						<div className="w-full h-64 bg-foreground/10 rounded animate-pulse"></div>
+						<div className="w-full h-12 bg-foreground/10 rounded animate-pulse"></div>
 					</div>
 				</CardContent>
 			</Card>
@@ -223,10 +223,10 @@ function BlogFormContent() {
 						Back to Blogs
 					</Button>
 					<div>
-						<h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">
+						<h1 className="text-2xl sm:text-3xl font-bold text-foreground">
 							{isEdit ? "Edit Blog Post" : "Create New Blog Post"}
 						</h1>
-						<p className="text-gray-600 dark:text-gray-400 mt-1">
+						<p className="text-muted-foreground mt-1">
 							{isEdit
 								? "Update your blog post"
 								: "Share your thoughts and ideas"}
@@ -344,7 +344,7 @@ function BlogFormContent() {
 														handleRemoveTag(tag)
 													}
 													aria-label={`Remove tag ${tag}`}
-													className="ml-2 hover:text-red-600"
+													className="ml-2 hover:text-red-600 dark:hover:text-red-400"
 												>
 													<X className="h-3 w-3" />
 												</button>
@@ -355,7 +355,7 @@ function BlogFormContent() {
 							</div>
 
 							{/* Publishing Options */}
-							<Card className="bg-gray-50 dark:bg-gray-900">
+							<Card className="bg-muted">
 								<CardHeader>
 									<CardTitle className="text-lg">
 										Publishing Options
@@ -447,7 +447,7 @@ function BlogFormContent() {
 										<Button
 											type="submit"
 											disabled={loading}
-											className="bg-blue-600 hover:bg-blue-700"
+											className="bg-blue-600 hover:bg-blue-700 text-white"
 										>
 											{loading
 												? "Saving..."

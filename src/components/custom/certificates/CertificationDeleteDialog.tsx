@@ -29,7 +29,7 @@ export const CertificationDeleteDialog: React.FC<
 			<AlertDialogContent>
 				<AlertDialogHeader>
 					<AlertDialogTitle className="flex items-center gap-2">
-						<AlertTriangle className="h-5 w-5 text-red-600" />
+						<AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
 						Delete Certification
 					</AlertDialogTitle>
 					<AlertDialogDescription>
@@ -46,7 +46,7 @@ export const CertificationDeleteDialog: React.FC<
 					<AlertDialogAction
 						onClick={onConfirm}
 						disabled={loading}
-						className="bg-red-600 hover:bg-red-700 focus:ring-red-600"
+						className="bg-red-600 hover:bg-red-700 focus:ring-red-600 text-white"
 					>
 						{loading && (
 							<Loader2 className="h-4 w-4 mr-2 animate-spin" />

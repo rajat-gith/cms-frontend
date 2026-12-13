@@ -37,7 +37,7 @@ export default function SkillsPage() {
                     </div>
 
                     {/* Stats Skeleton */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-gray-50 rounded-lg">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-muted rounded-lg">
                         {[...Array(4)].map((_, i) => (
                             <div key={i} className="text-center">
                                 <Skeleton className="h-8 w-12 mx-auto mb-2" />
@@ -47,7 +47,7 @@ export default function SkillsPage() {
                     </div>
 
                     {/* Search and Filter Skeleton */}
-                    <div className="flex flex-col lg:flex-row gap-4 p-4 bg-white border rounded-lg">
+                    <div className="flex flex-col lg:flex-row gap-4 p-4 bg-card border rounded-lg">
                         <Skeleton className="h-10 flex-1" />
                         <div className="flex gap-2">
                             <Skeleton className="h-10 w-32" />

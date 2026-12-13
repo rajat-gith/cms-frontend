@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import type { UserModules } from "@/store/user.store";
 
 // Separate regular modules from extra modules
-const regularModuleToEndpoint: Record<string, string> = {
+export const regularModuleToEndpoint: Record<string, string> = {
 	education: "education",
 	projects: "project",
 	experiences: "experience",

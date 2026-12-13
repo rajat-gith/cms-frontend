@@ -36,7 +36,7 @@ export default function DashboardLayout({
 			{/* Sidebar: drawer on mobile, in-flow column on desktop */}
 			<aside
 				className={`
-					absolute inset-y-0 left-0 z-50 w-64 border-r bg-white transition-all duration-300 ease-in-out
+					absolute inset-y-0 left-0 z-50 w-64 border-r bg-card transition-all duration-300 ease-in-out
 					${isMobileOpen ? "translate-x-0" : "-translate-x-full"}
 					md:static md:translate-x-0 md:shrink-0 ${isCollapsed ? "md:w-16" : "md:w-64"}
 				`}
@@ -61,7 +61,7 @@ export default function DashboardLayout({
 					{/* Toggle Arrow Button (desktop collapse) */}
 					<button
 						onClick={() => setIsCollapsed((c) => !c)}
-						className="hidden md:flex absolute -right-3 top-6 z-50 w-6 h-6 rounded-full bg-white border shadow items-center justify-center"
+						className="hidden md:flex absolute -right-3 top-6 z-50 w-6 h-6 rounded-full bg-card border shadow items-center justify-center"
 						aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
 					>
 						{isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
@@ -72,7 +72,7 @@ export default function DashboardLayout({
 			{/* Main content column */}
 			<div className="flex flex-1 min-w-0 flex-col">
 				{/* Mobile top bar with menu toggle */}
-				<div className="md:hidden shrink-0 flex items-center h-12 px-4 border-b bg-white">
+				<div className="md:hidden shrink-0 flex items-center h-12 px-4 border-b bg-card">
 					<button
 						onClick={() => setIsMobileOpen(true)}
 						className="flex items-center gap-2 text-sm font-medium"

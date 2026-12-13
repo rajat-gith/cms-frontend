@@ -9,9 +9,9 @@ export const ProfileDisplay = ({ user, onEdit }: ProfileDisplayProps) => {
 
 	return (
 		<div className="w-full px-4 py-6 sm:px-6">
-			<div className="bg-white dark:bg-gray-900 rounded-xl sm:rounded-2xl p-4 sm:p-8 space-y-6 sm:space-y-8 border border-gray-200 dark:border-gray-800">
+			<div className="bg-card rounded-xl sm:rounded-2xl p-4 sm:p-8 space-y-6 sm:space-y-8 border border-border">
 				<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-					<h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+					<h1 className="text-2xl sm:text-3xl font-bold text-foreground">
 						Profile Information
 					</h1>
 					<Button
@@ -28,12 +28,12 @@ export const ProfileDisplay = ({ user, onEdit }: ProfileDisplayProps) => {
 					{profileFormInputAttributes.map((field) => (
 						<div
 							key={field.name}
-							className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4"
+							className="bg-muted rounded-lg p-4"
 						>
-							<h3 className="text-sm text-gray-500 dark:text-gray-400">
+							<h3 className="text-sm text-muted-foreground">
 								{field.label}
 							</h3>
-							<p className="text-base font-medium text-gray-900 dark:text-white mt-1 break-words">
+							<p className="text-base font-medium text-foreground mt-1 break-words">
 								{user[field.name as keyof typeof user] ||
 									"Not provided"}
 							</p>
@@ -49,12 +49,12 @@ export const ProfileDisplay = ({ user, onEdit }: ProfileDisplayProps) => {
 					].map(({ label, value }) => (
 						<div
 							key={label}
-							className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4"
+							className="bg-muted rounded-lg p-4"
 						>
-							<h3 className="text-sm text-gray-500 dark:text-gray-400">
+							<h3 className="text-sm text-muted-foreground">
 								{label}
 							</h3>
-							<p className="text-base font-medium text-gray-900 dark:text-white mt-1 break-words">
+							<p className="text-base font-medium text-foreground mt-1 break-words">
 								{value || "Not provided"}
 							</p>
 						</div>
@@ -68,9 +68,9 @@ export const ProfileDisplay = ({ user, onEdit }: ProfileDisplayProps) => {
 					].map((field, index) => (
 						<div
 							key={index}
-							className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4"
+							className="bg-muted rounded-lg p-4"
 						>
-							<h3 className="text-sm text-gray-500 dark:text-gray-400">
+							<h3 className="text-sm text-muted-foreground">
 								{field.label}
 							</h3>
 							<p className="text-base font-medium text-blue-600 dark:text-blue-400 mt-1 break-all">
@@ -80,11 +80,11 @@ export const ProfileDisplay = ({ user, onEdit }: ProfileDisplayProps) => {
 					))}
 				</div>
 
-				<div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-					<h3 className="text-sm text-gray-500 dark:text-gray-400">
+				<div className="bg-muted rounded-lg p-4">
+					<h3 className="text-sm text-muted-foreground">
 						About You
 					</h3>
-					<p className="text-base font-medium text-gray-900 dark:text-white mt-2 whitespace-pre-line">
+					<p className="text-base font-medium text-foreground mt-2 whitespace-pre-line">
 						{user.about || "Not provided"}
 					</p>
 				</div>

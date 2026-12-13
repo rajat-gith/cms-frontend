@@ -113,12 +113,12 @@ export default function EducationPage() {
 				{loading ? (
 					<Card className="text-center py-8">
 						<CardContent className="flex flex-col items-center gap-4">
-							<GraduationCap className="h-12 w-12 text-gray-400 animate-pulse" />
+							<GraduationCap className="h-12 w-12 text-muted-foreground animate-pulse" />
 							<div>
 								<h3 className="text-lg font-medium">
 									Loading your education...
 								</h3>
-								<p className="text-gray-500">
+								<p className="text-muted-foreground">
 									Please wait while we fetch your data.
 								</p>
 							</div>
@@ -127,12 +127,12 @@ export default function EducationPage() {
 				) : modules.education?.length === 0 ? (
 					<Card className="text-center py-8">
 						<CardContent className="flex flex-col items-center gap-4">
-							<GraduationCap className="h-12 w-12 text-gray-400" />
+							<GraduationCap className="h-12 w-12 text-muted-foreground" />
 							<div>
 								<h3 className="text-lg font-medium">
 									No education entries yet
 								</h3>
-								<p className="text-gray-500">
+								<p className="text-muted-foreground">
 									Add your educational background to showcase
 									your qualifications.
 								</p>

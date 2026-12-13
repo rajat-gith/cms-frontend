@@ -74,7 +74,7 @@ export function ConfirmDeleteDialog({
 					<AlertDialogAction
 						onClick={handleConfirm}
 						disabled={deleting}
-						className="bg-red-600 hover:bg-red-700 cursor-pointer"
+						className="bg-red-600 hover:bg-red-700 cursor-pointer text-white"
 					>
 						{deleting ? "Deleting..." : "Delete"}
 					</AlertDialogAction>

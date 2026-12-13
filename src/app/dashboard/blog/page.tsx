@@ -118,14 +118,14 @@ export default function BlogsPage() {
 			{/* Header */}
 			<div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 				<div>
-					<h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+					<h1 className="text-2xl sm:text-3xl font-bold text-foreground flex items-center gap-2">
 						<BookOpen className="h-6 w-6 sm:h-8 sm:w-8" />
 						Blog Posts
 					</h1>
-					<p className="text-gray-600 dark:text-gray-400 mt-1">
+					<p className="text-muted-foreground mt-1">
 						Manage your blog posts and articles
 					</p>
-					<div className="flex items-center gap-4 mt-2 text-sm text-gray-500">
+					<div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
 						<span className="flex items-center gap-1">
 							<Eye className="h-4 w-4" />
 							{publishedCount} Published
@@ -146,7 +146,7 @@ export default function BlogsPage() {
 			{blogs.length > 0 && (
 				<div className="flex flex-col sm:flex-row gap-4 mb-6">
 					<div className="relative flex-1">
-						<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+						<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
 						<Input
 							placeholder="Search blogs by title, content, author, or tags..."
 							value={searchQuery}
@@ -175,13 +175,13 @@ export default function BlogsPage() {
 
 			{/* Content */}
 			{blogs.length === 0 ? (
-				<Card className="border-2 border-dashed border-gray-300 dark:border-gray-700">
+				<Card className="border-2 border-dashed border-border">
 					<CardContent className="flex flex-col items-center justify-center py-12 text-center">
-						<BookOpen className="h-12 w-12 text-gray-400 dark:text-gray-600 mb-4" />
-						<h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+						<BookOpen className="h-12 w-12 text-muted-foreground mb-4" />
+						<h3 className="text-lg font-semibold text-foreground mb-2">
 							No blog posts yet
 						</h3>
-						<p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+						<p className="text-muted-foreground mb-6 max-w-md">
 							Start sharing your thoughts and ideas by creating
 							your first blog post. You can save drafts and
 							publish them when you're ready.
@@ -196,13 +196,13 @@ export default function BlogsPage() {
 					</CardContent>
 				</Card>
 			) : filteredBlogs.length === 0 ? (
-				<Card className="border-2 border-dashed border-gray-300 dark:border-gray-700">
+				<Card className="border-2 border-dashed border-border">
 					<CardContent className="flex flex-col items-center justify-center py-12 text-center">
-						<Search className="h-12 w-12 text-gray-400 dark:text-gray-600 mb-4" />
-						<h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+						<Search className="h-12 w-12 text-muted-foreground mb-4" />
+						<h3 className="text-lg font-semibold text-foreground mb-2">
 							No matching posts found
 						</h3>
-						<p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+						<p className="text-muted-foreground mb-6 max-w-md">
 							No blog posts match your current search criteria.
 							Try adjusting your search terms or filters.
 						</p>

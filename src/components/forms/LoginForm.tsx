@@ -64,23 +64,23 @@ export default function LoginForm() {
 	};
 
 	return (
-		<div className="fixed inset-0 flex items-center justify-center bg-gray-100">
+		<div className="fixed inset-0 flex items-center justify-center bg-muted dark:bg-background">
 			{/* Added mx-4 so on mobile there’s padding on both sides */}
-			<div className="relative w-full max-w-sm mx-4 bg-white p-6 rounded-xl shadow-md space-y-6">
+			<div className="relative w-full max-w-sm mx-4 bg-card p-6 rounded-xl shadow-md space-y-6">
 				{loading && (
-					<div className="absolute inset-0 bg-white/60 backdrop-blur-sm flex items-center justify-center rounded-xl z-10">
-						<Loader2 className="w-6 h-6 animate-spin text-indigo-600" />
+					<div className="absolute inset-0 bg-card/60 backdrop-blur-sm flex items-center justify-center rounded-xl z-10">
+						<Loader2 className="w-6 h-6 animate-spin text-indigo-600 dark:text-indigo-400" />
 					</div>
 				)}
 
-				<h2 className="text-2xl font-bold text-center text-gray-800">
+				<h2 className="text-2xl font-bold text-center text-foreground">
 					Login
 				</h2>
 
 				<div className="space-y-4">
 					{/* Email Field */}
 					<div>
-						<Label htmlFor="email" className="text-sm text-gray-600">
+						<Label htmlFor="email" className="text-sm text-muted-foreground">
 							Email
 						</Label>
 						<Input
@@ -93,7 +93,7 @@ export default function LoginForm() {
 							className="mt-1 w-full px-3 py-2 border rounded-md focus:ring focus:ring-indigo-300"
 						/>
 						{errors.email && (
-							<p className="text-sm text-red-500 mt-1">
+							<p className="text-sm text-red-600 dark:text-red-400 mt-1">
 								{errors.email}
 							</p>
 						)}
@@ -103,7 +103,7 @@ export default function LoginForm() {
 					<div>
 						<Label
 							htmlFor="password"
-							className="text-sm text-gray-600"
+							className="text-sm text-muted-foreground"
 						>
 							Password
 						</Label>
@@ -115,14 +115,14 @@ export default function LoginForm() {
 							disabled={loading}
 							onChange={(e) => setPassword(e.target.value)}
 							className={`mt-1 w-full px-3 py-2 border rounded-md focus:ring ${password.length === 0
-								? "border-gray-300"
+								? "border-border"
 								: errors.password
 									? "border-red-500 focus:ring-red-300"
 									: "border-green-500 focus:ring-green-300"
 								}`}
 						/>
 						{errors.password && (
-							<p className="text-sm text-red-500 mt-1">
+							<p className="text-sm text-red-600 dark:text-red-400 mt-1">
 								{errors.password}
 							</p>
 						)}
@@ -143,7 +143,7 @@ export default function LoginForm() {
 							<div className="w-full border-t" />
 						</div>
 						<div className="relative flex justify-center text-sm">
-							<span className="bg-white px-2 text-gray-500">
+							<span className="bg-card px-2 text-muted-foreground">
 								Or continue with
 							</span>
 						</div>
@@ -151,7 +151,7 @@ export default function LoginForm() {
 
 					{/* Google Button */}
 					<Button
-						className="w-full flex items-center justify-center gap-2 border py-2 rounded-md hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+						className="w-full flex items-center justify-center gap-2 border py-2 rounded-md hover:bg-accent hover:text-foreground disabled:opacity-50"
 						onClick={handleGoogleLogin}
 						disabled={loading}
 						variant="outline"
@@ -161,11 +161,11 @@ export default function LoginForm() {
 					</Button>
 
 					{/* Sign Up Link */}
-					<p className="text-center text-sm text-gray-500">
+					<p className="text-center text-sm text-muted-foreground">
 						Don't have an account?{" "}
 						<Link
 							href="/auth/signup"
-							className="text-indigo-600 hover:underline"
+							className="text-indigo-600 dark:text-indigo-400 hover:underline"
 						>
 							Sign Up
 						</Link>

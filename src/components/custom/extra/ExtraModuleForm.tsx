@@ -123,7 +123,7 @@ export function ExtraModuleForm({
             <p
                 id={`${fieldName}-error`}
                 role="alert"
-                className="text-sm text-red-600"
+                className="text-sm text-red-600 dark:text-red-400"
             >
                 {errors[fieldName]}
             </p>
@@ -182,7 +182,7 @@ export function ExtraModuleForm({
                         <Label htmlFor={field.name}>
                             {field.label}
                             {field.required && (
-                                <span className="text-red-500 ml-1">*</span>
+                                <span className="text-red-600 dark:text-red-400 ml-1">*</span>
                             )}
                         </Label>
                         <Input
@@ -205,7 +205,7 @@ export function ExtraModuleForm({
                         <Label htmlFor={field.name}>
                             {field.label}
                             {field.required && (
-                                <span className="text-red-500 ml-1">*</span>
+                                <span className="text-red-600 dark:text-red-400 ml-1">*</span>
                             )}
                         </Label>
                         <Input
@@ -232,7 +232,7 @@ export function ExtraModuleForm({
                         <Label htmlFor={field.name}>
                             {field.label}
                             {field.required && (
-                                <span className="text-red-500 ml-1">*</span>
+                                <span className="text-red-600 dark:text-red-400 ml-1">*</span>
                             )}
                         </Label>
                         <Textarea
@@ -281,7 +281,7 @@ export function ExtraModuleForm({
                         <Label htmlFor={field.name}>
                             {field.label}
                             {field.required && (
-                                <span className="text-red-500 ml-1">*</span>
+                                <span className="text-red-600 dark:text-red-400 ml-1">*</span>
                             )}
                         </Label>
                         <Select

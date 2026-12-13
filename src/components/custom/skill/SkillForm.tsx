@@ -136,15 +136,15 @@ export function SkillForm({ isOpen, onClose, skill, mode }: SkillFormProps) {
 	const getLevelBadgeColor = (level: string) => {
 		switch (level) {
 			case "Beginner":
-				return "bg-red-100 text-red-800";
+				return "bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300";
 			case "Intermediate":
-				return "bg-yellow-100 text-yellow-800";
+				return "bg-yellow-100 dark:bg-yellow-950 text-yellow-800 dark:text-yellow-300";
 			case "Advanced":
-				return "bg-blue-100 text-blue-800";
+				return "bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300";
 			case "Expert":
-				return "bg-green-100 text-green-800";
+				return "bg-green-100 dark:bg-green-950 text-green-800 dark:text-green-300";
 			default:
-				return "bg-gray-100 text-gray-800";
+				return "bg-muted text-foreground";
 		}
 	};
 
@@ -173,7 +173,7 @@ export function SkillForm({ isOpen, onClose, skill, mode }: SkillFormProps) {
 							className={errors.name ? "border-red-500" : ""}
 						/>
 						{errors.name && (
-							<p className="text-sm text-red-500">
+							<p className="text-sm text-red-600 dark:text-red-400">
 								{errors.name}
 							</p>
 						)}
@@ -214,7 +214,7 @@ export function SkillForm({ isOpen, onClose, skill, mode }: SkillFormProps) {
 							</SelectContent>
 						</Select>
 						{errors.level && (
-							<p className="text-sm text-red-500">
+							<p className="text-sm text-red-600 dark:text-red-400">
 								{errors.level}
 							</p>
 						)}

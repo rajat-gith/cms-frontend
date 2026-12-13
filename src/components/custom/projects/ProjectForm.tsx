@@ -485,7 +485,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 							<p
 								id="project-date-error"
 								role="alert"
-								className="mt-2 text-sm text-red-600"
+								className="mt-2 text-sm text-red-600 dark:text-red-400"
 							>
 								{DATE_ORDER_MESSAGE}
 							</p>
@@ -556,7 +556,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 								{formData.teamMembers.map((member, index) => (
 									<div
 										key={index}
-										className="p-4 border border-gray-200 rounded-md"
+										className="p-4 border border-border rounded-md"
 									>
 										<div className="flex justify-between items-start mb-3">
 											<h4 className="font-medium">
@@ -568,7 +568,7 @@ const ProjectForm: React.FC<ProjectFormProps> = ({
 													removeTeamMember(index)
 												}
 												aria-label={`Remove team member ${index + 1}`}
-												className="p-1 hover:bg-red-100 rounded text-red-600"
+												className="p-1 hover:bg-red-100 dark:hover:bg-red-950 rounded text-red-600 dark:text-red-400"
 											>
 												<Trash2 size={16} />
 											</button>

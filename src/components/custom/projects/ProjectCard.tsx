@@ -72,7 +72,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               {project.title}
             </h3>
             {project.role && (
-              <p className="text-base text-gray-700 mb-2">{project.role}</p>
+              <p className="text-base text-foreground/80 mb-2">{project.role}</p>
             )}
           </div>
           <div className="flex gap-2 self-end sm:self-auto flex-shrink-0">
@@ -87,7 +87,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
             <Button
               variant="ghost"
               size="sm"
-              className="text-red-600 hover:text-red-700 cursor-pointer"
+              className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 cursor-pointer"
               onClick={() => onDelete(project)}
             >
               Delete
@@ -102,13 +102,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
           </Badge>
 
           {project.teamSize && project.teamSize > 1 && (
-            <span className="inline-flex items-center gap-1 text-sm text-gray-600">
+            <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
               <Users size={14} />
               {project.teamSize} members
             </span>
           )}
 
-          <span className="inline-flex items-center gap-1 text-sm text-gray-600">
+          <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
             <Calendar size={14} />
             {getDuration()}
           </span>
@@ -116,7 +116,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
 
         {/* Description */}
         {project.description && (
-          <p className="text-gray-600 text-sm mb-4 line-clamp-3 whitespace-pre-line">
+          <p className="text-muted-foreground text-sm mb-4 line-clamp-3 whitespace-pre-line">
             {project.description}
           </p>
         )}
@@ -142,7 +142,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
         {/* Achievements */}
         {achievements.length > 0 && (
           <div className="mb-4">
-            <h4 className="text-sm font-medium text-gray-700 mb-2 flex items-center gap-1">
+            <h4 className="text-sm font-medium text-foreground/80 mb-2 flex items-center gap-1">
               <Award size={14} />
               Key Achievements
             </h4>
@@ -150,7 +150,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               {achievements.slice(0, 3).map((achievement, index) => (
                 <li
                   key={index}
-                  className="text-sm text-gray-600 flex items-start gap-2"
+                  className="text-sm text-muted-foreground flex items-start gap-2"
                 >
                   <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0"></span>
                   {achievement}
@@ -158,7 +158,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               ))}
 
               {achievements.length > 3 && (
-                <li className="text-sm text-gray-500">
+                <li className="text-sm text-muted-foreground">
                   +{achievements.length - 3} more achievements
                 </li>
               )}
@@ -169,18 +169,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
         {/* Team Members */}
         {project.projectType === "group" && project.teamMembers?.length > 0 && (
           <div className="mb-4">
-            <h4 className="text-sm font-medium text-gray-700 mb-2">Team Members</h4>
+            <h4 className="text-sm font-medium text-foreground/80 mb-2">Team Members</h4>
             <div className="flex flex-wrap gap-2">
               {project.teamMembers.slice(0, 3).map((member, index) => (
                 <div key={index} className="flex items-center gap-2 text-sm">
                   <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-primary-foreground text-xs font-medium">
                     {member.name.charAt(0).toUpperCase()}
                   </div>
-                  <span className="text-gray-700">{member.name}</span>
+                  <span className="text-foreground/80">{member.name}</span>
                 </div>
               ))}
               {project.teamMembers.length > 3 && (
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-muted-foreground">
                   +{project.teamMembers.length - 3} more
                 </span>
               )}
@@ -197,7 +197,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               href={project.repositoryLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-700 transition-colors"
+              className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <Github size={16} />
               Code
@@ -209,7 +209,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               href={project.liveDemoLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-700 transition-colors"
+              className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <ExternalLink size={16} />
               Live Demo
@@ -221,7 +221,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
               href={otherLinks[0]}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-sm text-gray-600 hover:text-gray-700 transition-colors"
+              className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <ExternalLink size={16} />
               More
@@ -229,7 +229,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onEdit, onDelete }) 
           )}
         </div>
 
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-muted-foreground">
           Updated {new Date(project.updatedAt).toLocaleDateString()}
         </div>
       </div>

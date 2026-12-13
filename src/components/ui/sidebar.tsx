@@ -41,7 +41,7 @@ export default function Sidebar({ isCollapsed, onNavigate }: SidebarProps) {
                                 "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                                 "outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                                 isActive
-                                    ? "bg-primary text-white"
+                                    ? "bg-primary text-primary-foreground"
                                     : "hover:bg-accent hover:text-accent-foreground"
                             )}
                         >

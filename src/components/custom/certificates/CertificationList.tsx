@@ -140,12 +140,12 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 		return (
 			<div className="space-y-4">
 				<div className="animate-pulse">
-					<div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
+					<div className="h-8 bg-foreground/10 rounded w-1/4 mb-4"></div>
 					<div className="grid gap-4">
 						{[1, 2, 3].map((i) => (
 							<div
 								key={i}
-								className="h-32 bg-gray-200 rounded"
+								className="h-32 bg-foreground/10 rounded"
 							></div>
 						))}
 					</div>
@@ -159,7 +159,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 			{/* Header with Stats */}
 			<div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
 				<div>
-					<h2 className="text-2xl font-bold text-gray-900 flex items-center">
+					<h2 className="text-2xl font-bold text-foreground flex items-center">
 						<Award className="h-6 w-6 mr-2" />
 						Certifications
 					</h2>
@@ -169,14 +169,14 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 						</Badge>
 						<Badge
 							variant="outline"
-							className="text-sm text-green-600"
+							className="text-sm text-green-700 dark:text-green-400"
 						>
 							{stats.active} Active
 						</Badge>
 						{stats.expired > 0 && (
 							<Badge
 								variant="outline"
-								className="text-sm text-red-600"
+								className="text-sm text-red-600 dark:text-red-400"
 							>
 								{stats.expired} Expired
 							</Badge>
@@ -184,7 +184,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 						{stats.expiringSoon > 0 && (
 							<Badge
 								variant="outline"
-								className="text-sm text-orange-600"
+								className="text-sm text-orange-700 dark:text-orange-400"
 							>
 								<AlertTriangle className="h-3 w-3 mr-1" />
 								{stats.expiringSoon} Expiring Soon
@@ -204,7 +204,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 				<CardContent className="p-4">
 					<div className="flex flex-col lg:flex-row gap-4">
 						<div className="relative flex-1">
-							<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+							<Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
 							<Input
 								placeholder="Search certifications..."
 								value={searchTerm}
@@ -272,13 +272,13 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 			{filteredAndSortedCertifications.length === 0 ? (
 				<Card>
 					<CardContent className="p-8 text-center">
-						<Award className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-						<h3 className="text-lg font-medium text-gray-900 mb-2">
+						<Award className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+						<h3 className="text-lg font-medium text-foreground mb-2">
 							{searchTerm || filterBy !== "all"
 								? "No certifications found"
 								: "No certifications yet"}
 						</h3>
-						<p className="text-gray-600 mb-4">
+						<p className="text-muted-foreground mb-4">
 							{searchTerm || filterBy !== "all"
 								? "Try adjusting your search or filter criteria."
 								: "Start building your certification portfolio by adding your first certification."}

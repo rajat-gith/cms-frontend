@@ -96,7 +96,7 @@ export default function ApiKeyPage() {
                 </Button>
 
                 {!canGenerateMore && (
-                    <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-md">
+                    <p className="text-sm text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-3 py-2 rounded-md">
                         Maximum of {MAX_API_KEYS} API keys reached. Delete an
                         existing key to create a new one.
                     </p>
@@ -104,11 +104,11 @@ export default function ApiKeyPage() {
             </div>
 
             {/* Info section */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <h3 className="font-medium text-blue-900 mb-2">
+            <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                <h3 className="font-medium text-blue-900 dark:text-blue-300 mb-2">
                     API Key Usage
                 </h3>
-                <ul className="text-sm text-blue-800 space-y-1">
+                <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
                     <li>
                         • Use your API key and secret to authenticate API
                         requests

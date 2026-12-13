@@ -49,7 +49,7 @@ export function ApiKeyCard({
 
     return (
         <Card
-            className={`${isNewKey ? "ring-2 ring-green-500 bg-green-50" : ""}`}
+            className={`${isNewKey ? "ring-2 ring-green-500 bg-green-50 dark:bg-green-950/40" : ""}`}
         >
             <CardHeader className="pb-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -59,7 +59,7 @@ export function ApiKeyCard({
                         {isNewKey && (
                             <Badge
                                 variant="secondary"
-                                className="bg-green-100 text-green-800"
+                                className="bg-green-100 dark:bg-green-950 text-green-800 dark:text-green-300"
                             >
                                 New
                             </Badge>
@@ -79,7 +79,7 @@ export function ApiKeyCard({
                             onClick={handleDelete}
                             className={`${
                                 showConfirmDelete
-                                    ? "bg-red-100 text-red-700 border-red-300"
+                                    ? "bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-300 dark:border-red-800"
                                     : ""
                             }`}
                         >
@@ -101,7 +101,7 @@ export function ApiKeyCard({
                 <div className="space-y-2">
                     <label className="text-sm font-medium">API Key</label>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                        <code className="flex-1 min-w-0 p-2 bg-gray-100 rounded text-sm font-mono break-all">
+                        <code className="flex-1 min-w-0 p-2 bg-muted rounded text-sm font-mono break-all">
                             {formatApiKey(credential.apiKey)}
                         </code>
                         <Button
@@ -121,12 +121,12 @@ export function ApiKeyCard({
                 {/* API Secret - Only show for new keys */}
                 {isNewKey && newSecret && (
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-orange-700">
+                        <label className="text-sm font-medium text-orange-700 dark:text-orange-300">
                             API Secret (Save this now - it won't be shown
                             again!)
                         </label>
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                            <code className="flex-1 min-w-0 p-2 bg-orange-50 border border-orange-200 rounded text-sm font-mono break-all">
+                            <code className="flex-1 min-w-0 p-2 bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 rounded text-sm font-mono break-all">
                                 {showSecret ? newSecret : "•".repeat(32)}
                             </code>
                             <div className="flex gap-2">
@@ -158,7 +158,7 @@ export function ApiKeyCard({
                                 </Button>
                             </div>
                         </div>
-                        <p className="text-xs text-orange-600">
+                        <p className="text-xs text-orange-700 dark:text-orange-400">
                             ⚠️ This secret will only be displayed once. Make
                             sure to copy and save it securely.
                         </p>
@@ -167,7 +167,7 @@ export function ApiKeyCard({
 
                 {/* Warning for existing keys */}
                 {!isNewKey && (
-                    <div className="text-xs text-muted-foreground p-2 bg-gray-50 rounded">
+                    <div className="text-xs text-muted-foreground p-2 bg-muted rounded">
                         The API secret for this key is not displayed for
                         security reasons.
                     </div>

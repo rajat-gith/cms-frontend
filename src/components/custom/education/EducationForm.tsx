@@ -212,7 +212,7 @@ export function EducationForm({
 							<p
 								id="endDate-error"
 								role="alert"
-								className="text-sm text-red-600"
+								className="text-sm text-red-600 dark:text-red-400"
 							>
 								{DATE_ORDER_MESSAGE}
 							</p>

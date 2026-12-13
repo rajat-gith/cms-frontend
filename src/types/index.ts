@@ -24,6 +24,7 @@ export interface ApiCredential {
     isActive: boolean;
     createdAt?: string;
     updatedAt?: string;
+    lastUsedAt?: string | null;
 }
 
 export interface SocialSub {

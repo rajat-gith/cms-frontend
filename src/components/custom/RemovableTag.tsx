@@ -19,7 +19,7 @@ export function RemovableTag({
 				type="button"
 				onClick={onRemove}
 				aria-label={`Remove ${label}`}
-				className="ml-1 cursor-pointer hover:text-red-600"
+				className="ml-1 cursor-pointer hover:text-red-600 dark:hover:text-red-400"
 			>
 				<X className="h-3 w-3" />
 			</button>
