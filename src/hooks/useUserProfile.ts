@@ -1,15 +1,14 @@
 "use client";
 
 import Cookies from "js-cookie";
-import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useUserStore } from "@/store/user.store";
 import { toast } from "sonner";
 import axios from "@/lib/axios";
+import { expireSession } from "@/lib/session";
 import { UserProfile } from "@/types";
 
 export function useUserProfile() {
-    const router = useRouter();
     const { userProfile, setUserProfile } = useUserStore();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -18,15 +17,8 @@ export function useUserProfile() {
         setLoading(true);
         try {
             const token = Cookies.get("token");
-            const pathname = window.location.pathname;
-            // Same routes the middleware protects. Anything else, including
-            // the 404 page, can be seen without signing in.
-            const isProtected = /^\/(dashboard|profile)(\/|$)/.test(pathname);
-
             if (!token) {
-                if (isProtected) {
-                    router.replace("/auth/login");
-                }
+                expireSession();
                 return;
             }
 
@@ -34,15 +26,7 @@ export function useUserProfile() {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
-                validateStatus: () => true,
             });
-
-            if (response.status === 403) {
-                if (isProtected) {
-                    router.replace("/auth/login");
-                }
-                return;
-            }
 
             const userResponse = response.data.data;
             if (userResponse) {
@@ -51,12 +35,14 @@ export function useUserProfile() {
                 throw new Error("User not found");
             }
         } catch (err) {
+            // The session ran out, so the user is simply signed out now
+            if (!Cookies.get("token")) return;
             setError("Failed to load profile");
             toast.error("Failed to load profile");
         } finally {
             setLoading(false);
         }
-    }, [router, setUserProfile]);
+    }, [setUserProfile]);
 
     const updateProfile = useCallback(
         async (updatedData: Partial<UserProfile>) => {

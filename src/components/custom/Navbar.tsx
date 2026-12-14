@@ -14,22 +14,16 @@ import {
     DropdownMenuTrigger,
 
 } from "@/components/ui/dropdown-menu";
-import Cookies from "js-cookie";
+import { logout } from "@/lib/session";
 import { usePathname, useRouter } from "next/navigation";
 
 export default function Navbar() {
-    const { userProfile, clearUserProfile, isAuthenticated } = useUserStore();
+    const { userProfile, isAuthenticated } = useUserStore();
     const router = useRouter();
     const pathname = usePathname();
 
     const isSignedIn = useIsSignedIn();
     const isAuthPage = pathname.startsWith("/auth/");
-
-    const handleLogout = () => {
-        Cookies.remove("token");
-        clearUserProfile();
-        router.replace("/auth/login");
-    };
 
     return (
         <nav
@@ -89,7 +83,7 @@ export default function Navbar() {
                                     Profile
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
-                                    onClick={handleLogout}
+                                    onClick={logout}
                                     className="cursor-pointer text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400 px-3 py-2"
                                 >
                                     Logout

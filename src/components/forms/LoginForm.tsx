@@ -15,7 +15,11 @@ import { Loader2 } from "lucide-react";
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
-export default function LoginForm() {
+export default function LoginForm({
+	sessionExpired = false,
+}: {
+	sessionExpired?: boolean;
+}) {
 	const router = useRouter();
 	const { login, googleLogin } = useAuth();
 	const [email, setEmail] = useState<string>("");
@@ -76,6 +80,12 @@ export default function LoginForm() {
 				<h2 className="text-2xl font-bold text-center text-foreground">
 					Login
 				</h2>
+
+				{sessionExpired && (
+					<p className="text-sm text-center text-muted-foreground">
+						Your session has expired. Please log in again.
+					</p>
+				)}
 
 				<div className="space-y-4">
 					{/* Email Field */}
